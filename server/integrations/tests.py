@@ -85,7 +85,7 @@ class CanvasCourseTests(TestCase):
 class CanvasAssignmentFixturesTests(TestCase):
     def test_fixture_contains_a_grading_rubtic(self):
         # Find the JSON file in the shared demo data folder. [SD]
-        fixture_path = ( 
+        fixture_path = (
             Path(__file__).resolve().parent.parent / 'demo_data' / 'canvas_assignment_with_rubric.json'
         )
 
@@ -95,7 +95,7 @@ class CanvasAssignmentFixturesTests(TestCase):
             # Check the grading flag, criterion, and rating options. [SD]
             self.assertIs(assignment['use_rubric_for_grading'], True)
             self.assertEqual(len(assignment['rubric']), 1)
-            self.assertEqual(len(assignment['rubric'][0]['ratings']), 4)
+            self.assertEqual(len(assignment['rubric'][0]['ratings']), 5)
 
 
 # Check that an assignment version retains its source and instructions. [SD]
@@ -233,9 +233,9 @@ class RubricPreviewTests(SimpleTestCase):
         self.assertEqual(len(preview['criteria']), 1)
 
         criterion = preview['criteria'][0]
-        self.assertEqual(criterion['label'], '6.a: Program Design and Code Quality')
-        self.assertEqual(criterion['points'], 20)
+        self.assertEqual(criterion['label'], '5.a: Cooperates in harmony on a multidisciplinary team')
+        self.assertEqual(criterion['points'], 8)
         self.assertEqual(
             [(rating['label'], rating['points']) for rating in criterion['ratings']],
-            [('Exemplary', 20), ('Proficient', 15), ('Developing', 10), ('Beginning', 5)],
+            [('Exemplary', 8), ('Proficient', 6), ('Developing', 4), ('Beginning', 2), ('No Marks', 0)],
         )

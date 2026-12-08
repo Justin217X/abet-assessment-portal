@@ -1,6 +1,6 @@
 {
-    "id": 101,
-    "name": "Demo Software Engineering Course",
-    "course_code": "SWENG DEMO",
-    "workflow_state": "available"
+  "id": 101,
+  "name": "App Programming",
+  "course_code": "CMPSC 475",
+  "workflow_state": "available"
 }

@@ -15,7 +15,7 @@ class DashboardApiTests(TestCase):
         data = response.json()
         self.assertTrue(data['metadata']['fictional'])
         self.assertEqual(len(data['campuses']), 6)
-        self.assertEqual(len(data['assessments']), 30)
+        self.assertEqual(len(data['assessments']), 31)
         self.assertEqual(data['statistics']['assessment-1']['total_students'], 20)
         self.assertIn('current_date', data['metadata'])
         self.assertIn('csrftoken', response.cookies)

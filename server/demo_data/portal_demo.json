@@ -14,7 +14,8 @@
       "method": "generative_ai",
       "note": "Fictional mock records created with generative AI for development and UI testing. Not retrieved from Canvas, LionPath, Penn State SSO or university student records. Faculty names are sample labels, not actual accounts or endorsements.",
       "review_status": "Development structure and linked records tested; UI and sponsor review still pending.",
-      "campus_note": "Real campus names used in AI-generated fictional course-campus assignments for UI testing. These are not verified course offerings, program authorization rules, or an exhaustive university campus list. Historical PDF campus is not specified."
+      "campus_note": "Real campus names used in AI-generated fictional course-campus assignments for UI testing. These are not verified course offerings, program authorization rules, or an exhaustive university campus list. Historical PDF campus is not specified.",
+      "cmpsc475_reference_case": "CMPSCI475_FA2025_Final_5a.pdf, pp. 1-4, informs the course, PI, rubric, aggregate scores, and report structure. The roster, submission records, instructions, evidence, feedback, campus assignment and schedule are fictional."
     }
   },
   "semesters": [
@@ -31,6 +32,13 @@
       "label": "Spring 2026",
       "starts_on": "2026-01-12",
       "ends_on": "2026-05-08"
+    },
+    {
+      "id": "fall-2025",
+      "code": "DEMO-FALL-2025",
+      "label": "Fall 2025",
+      "starts_on": "2025-08-25",
+      "ends_on": "2025-12-19"
     }
   ],
   "programs": [
@@ -98,6 +106,12 @@
       "program_id": "SE",
       "code": "6",
       "description": "Demonstrate effective program development and evaluation (fictional demo wording)."
+    },
+    {
+      "id": "so-demo-cs-5",
+      "program_id": "CS",
+      "code": "5",
+      "description": "Work effectively as a member or leader of a team."
     }
   ],
   "indicators": [
@@ -106,6 +120,14 @@
       "outcome_id": "so-demo-6",
       "code": "6.a",
       "description": "Program Design and Code Quality",
+      "target_fraction": 0.75,
+      "target_is_demo": true
+    },
+    {
+      "id": "pi-demo-cs-5a",
+      "outcome_id": "so-demo-cs-5",
+      "code": "5.a",
+      "description": "Cooperates in harmony on a multidisciplinary team",
       "target_fraction": 0.75,
       "target_is_demo": true
     }
@@ -220,6 +242,17 @@
       "workflow_state": "available",
       "campus_id": "campus-world",
       "campus_assignment_source": "generative_ai_mock"
+    },
+    {
+      "id": "course-cmpsc475-fall-2025",
+      "canvas_id": 91011,
+      "course_code": "CMPSC 475",
+      "name": "App Programming",
+      "semester_id": "fall-2025",
+      "faculty_id": "faculty-1",
+      "workflow_state": "available",
+      "campus_id": "campus-university-park",
+      "campus_assignment_source": "generative_ai_mock"
     }
   ],
   "sections": [
@@ -288,218 +321,364 @@
       "course_id": "course-10",
       "section_code": "001",
       "semester_id": "spring-2026"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_code": "001",
+      "semester_id": "fall-2025"
     }
   ],
   "students": [
     {
       "id": "student-01",
       "canvas_user_id": 92001,
-      "display_label": "Demo Student 01",
+      "display_label": "Maya Lin",
       "match_email": "student01@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-02",
       "canvas_user_id": 92002,
-      "display_label": "Demo Student 02",
+      "display_label": "Devon Brooks",
       "match_email": "student02@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-03",
       "canvas_user_id": 92003,
-      "display_label": "Demo Student 03",
+      "display_label": "Chloe Castellanos",
       "match_email": "student03@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-04",
       "canvas_user_id": 92004,
-      "display_label": "Demo Student 04",
+      "display_label": "Liam O'Connor",
       "match_email": "student04@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-05",
       "canvas_user_id": 92005,
-      "display_label": "Demo Student 05",
+      "display_label": "Priya Patel",
       "match_email": "student05@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-06",
       "canvas_user_id": 92006,
-      "display_label": "Demo Student 06",
+      "display_label": "Noah Alvarez",
       "match_email": "student06@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-07",
       "canvas_user_id": 92007,
-      "display_label": "Demo Student 07",
+      "display_label": "Malik Johnson",
       "match_email": "student07@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-08",
       "canvas_user_id": 92008,
-      "display_label": "Demo Student 08",
+      "display_label": "Hannah Goldstein",
       "match_email": "student08@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-09",
       "canvas_user_id": 92009,
-      "display_label": "Demo Student 09",
+      "display_label": "Caleb Morales",
       "match_email": "student09@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-10",
       "canvas_user_id": 92010,
-      "display_label": "Demo Student 10",
+      "display_label": "Julian Vance",
       "match_email": "student10@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-11",
       "canvas_user_id": 92011,
-      "display_label": "Demo Student 11",
+      "display_label": "Genevieve Sterling",
       "match_email": "student11@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-12",
       "canvas_user_id": 92012,
-      "display_label": "Demo Student 12",
+      "display_label": "Sebastian Thorne",
       "match_email": "student12@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-13",
       "canvas_user_id": 92013,
-      "display_label": "Demo Student 13",
+      "display_label": "Clara Hawthorne",
       "match_email": "student13@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-14",
       "canvas_user_id": 92014,
-      "display_label": "Demo Student 14",
+      "display_label": "Theodore Kensington",
       "match_email": "student14@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-15",
       "canvas_user_id": 92015,
-      "display_label": "Demo Student 15",
+      "display_label": "Vivian Mercer",
       "match_email": "student15@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-16",
       "canvas_user_id": 92016,
-      "display_label": "Demo Student 16",
+      "display_label": "Alistair Finch",
       "match_email": "student16@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-17",
       "canvas_user_id": 92017,
-      "display_label": "Demo Student 17",
+      "display_label": "Beatrice Langley",
       "match_email": "student17@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-18",
       "canvas_user_id": 92018,
-      "display_label": "Demo Student 18",
+      "display_label": "Lyra Solis",
       "match_email": "student18@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-19",
       "canvas_user_id": 92019,
-      "display_label": "Demo Student 19",
+      "display_label": "Zander Rook",
       "match_email": "student19@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-20",
       "canvas_user_id": 92020,
-      "display_label": "Demo Student 20",
+      "display_label": "Elara Croft",
       "match_email": "student20@example.invalid",
       "program_id": "SE"
     },
     {
       "id": "student-21",
       "canvas_user_id": 92021,
-      "display_label": "Demo Student 21",
+      "display_label": "Orion Vance",
       "match_email": "student21@example.invalid",
       "program_id": "CS"
     },
     {
       "id": "student-22",
       "canvas_user_id": 92022,
-      "display_label": "Demo Student 22",
+      "display_label": "Kaelen Frost",
       "match_email": "student22@example.invalid",
       "program_id": "CS"
     },
     {
       "id": "student-23",
       "canvas_user_id": 92023,
-      "display_label": "Demo Student 23",
+      "display_label": "Serena Dusk",
       "match_email": "student23@example.invalid",
       "program_id": "CS"
     },
     {
       "id": "student-24",
       "canvas_user_id": 92024,
-      "display_label": "Demo Student 24",
+      "display_label": "Nova Sterling",
       "match_email": "student24@example.invalid",
       "program_id": "CS"
     },
     {
       "id": "student-25",
       "canvas_user_id": 92025,
-      "display_label": "Demo Student 25",
+      "display_label": "Rowan Vale",
       "match_email": "student25@example.invalid",
       "program_id": "CS"
     },
     {
       "id": "student-26",
       "canvas_user_id": 92026,
-      "display_label": "Demo Student 26",
+      "display_label": "Astrid Bellamy",
       "match_email": "student26@example.invalid",
       "program_id": "CS"
     },
     {
       "id": "student-27",
       "canvas_user_id": 92027,
-      "display_label": "Demo Student 27",
+      "display_label": "Finnian Reed",
       "match_email": "student27@example.invalid",
       "program_id": "CS"
     },
     {
       "id": "student-28",
       "canvas_user_id": 92028,
-      "display_label": "Demo Student 28",
+      "display_label": "Tessa Monroe",
       "match_email": "student28@example.invalid",
       "program_id": "CS"
     },
     {
       "id": "student-29",
       "canvas_user_id": 92029,
-      "display_label": "Demo Student 29",
+      "display_label": "Lucian Ashworth",
       "match_email": "student29@example.invalid",
       "program_id": "CS"
     },
     {
       "id": "student-30",
       "canvas_user_id": 92030,
-      "display_label": "Demo Student 30",
+      "display_label": "Soren Kestrel",
       "match_email": "student30@example.invalid",
       "program_id": "CS"
+    },
+    {
+      "id": "student-31",
+      "canvas_user_id": 92031,
+      "display_label": "Avery Calder",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-31@example.invalid"
+    },
+    {
+      "id": "student-32",
+      "canvas_user_id": 92032,
+      "display_label": "Riley Merritt",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-32@example.invalid"
+    },
+    {
+      "id": "student-33",
+      "canvas_user_id": 92033,
+      "display_label": "Morgan Rowland",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-33@example.invalid"
+    },
+    {
+      "id": "student-34",
+      "canvas_user_id": 92034,
+      "display_label": "Jordan Vale",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-34@example.invalid"
+    },
+    {
+      "id": "student-35",
+      "canvas_user_id": 92035,
+      "display_label": "Ellis Hartwell",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-35@example.invalid"
+    },
+    {
+      "id": "student-36",
+      "canvas_user_id": 92036,
+      "display_label": "Cameron Alder",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-36@example.invalid"
+    },
+    {
+      "id": "student-37",
+      "canvas_user_id": 92037,
+      "display_label": "Devin Langford",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-37@example.invalid"
+    },
+    {
+      "id": "student-38",
+      "canvas_user_id": 92038,
+      "display_label": "Reese Whitaker",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-38@example.invalid"
+    },
+    {
+      "id": "student-39",
+      "canvas_user_id": 92039,
+      "display_label": "Taylor Marlow",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-39@example.invalid"
+    },
+    {
+      "id": "student-40",
+      "canvas_user_id": 92040,
+      "display_label": "Finley Sutter",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-40@example.invalid"
+    },
+    {
+      "id": "student-41",
+      "canvas_user_id": 92041,
+      "display_label": "Emery Linden",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-41@example.invalid"
+    },
+    {
+      "id": "student-42",
+      "canvas_user_id": 92042,
+      "display_label": "Quinn Ashford",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-42@example.invalid"
+    },
+    {
+      "id": "student-43",
+      "canvas_user_id": 92043,
+      "display_label": "Skyler Bennett",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-43@example.invalid"
+    },
+    {
+      "id": "student-44",
+      "canvas_user_id": 92044,
+      "display_label": "Sage Ellison",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-44@example.invalid"
+    },
+    {
+      "id": "student-45",
+      "canvas_user_id": 92045,
+      "display_label": "Rowan Bellamy",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-45@example.invalid"
+    },
+    {
+      "id": "student-46",
+      "canvas_user_id": 92046,
+      "display_label": "Parker Alden",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-46@example.invalid"
+    },
+    {
+      "id": "student-47",
+      "canvas_user_id": 92047,
+      "display_label": "Kendall Sutton",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-47@example.invalid"
+    },
+    {
+      "id": "student-48",
+      "canvas_user_id": 92048,
+      "display_label": "Jules Fairmont",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-48@example.invalid"
+    },
+    {
+      "id": "student-49",
+      "canvas_user_id": 92049,
+      "display_label": "Drew Harrington",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-49@example.invalid"
+    },
+    {
+      "id": "student-50",
+      "canvas_user_id": 92050,
+      "display_label": "Lane Ingram",
+      "program_id": "CS",
+      "match_email": "cmpsc475-demo-50@example.invalid"
     }
   ],
   "enrollments": [
@@ -1172,6 +1351,246 @@
       "course_id": "course-10",
       "section_id": "section-10-001",
       "student_id": "student-06",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-21",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-21",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-22",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-22",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-23",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-23",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-24",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-24",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-25",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-25",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-26",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-26",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-27",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-27",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-28",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-28",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-29",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-29",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-30",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-30",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-31",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-31",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-32",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-32",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-33",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-33",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-34",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-34",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-35",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-35",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-36",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-36",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-37",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-37",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-38",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-38",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-39",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-39",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-40",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-40",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-41",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-41",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-42",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-42",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-43",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-43",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-44",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-44",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-45",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-45",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-46",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-46",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-47",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-47",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-48",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-48",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-49",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-49",
+      "status": "active",
+      "match_status": "matched"
+    },
+    {
+      "id": "section-cmpsc475-fall-2025-001-student-50",
+      "course_id": "course-cmpsc475-fall-2025",
+      "section_id": "section-cmpsc475-fall-2025-001",
+      "student_id": "student-50",
       "status": "active",
       "match_status": "matched"
     }
@@ -2547,6 +2966,57 @@
               "description": "Beginning",
               "long_description": "Hard to follow, with little or no input validation.",
               "points": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 91531,
+      "course_id": 91011,
+      "name": "Final Project Submission",
+      "description": "<p>Build a small campus-event planning application as a team. Submit a working prototype, describe each team role and contribution, and explain how the team resolved a design disagreement.</p>",
+      "points_possible": 8,
+      "use_rubric_for_grading": true,
+      "rubric_settings": {
+        "points_possible": 8
+      },
+      "rubric": [
+        {
+          "id": "crit-cs5a-teamwork",
+          "description": "5.a: Cooperates in harmony on a multidisciplinary team",
+          "long_description": "Assess how the student collaborates with teammates who have different roles and responsibilities.",
+          "points": 8,
+          "ratings": [
+            {
+              "id": "rating-cs5a-exemplary",
+              "description": "Exemplary",
+              "points": 8,
+              "long_description": "Coordinates work across roles and helps the team resolve disagreements."
+            },
+            {
+              "id": "rating-cs5a-proficient",
+              "description": "Proficient",
+              "points": 6,
+              "long_description": "Works reliably with teammates and communicates decisions."
+            },
+            {
+              "id": "rating-cs5a-developing",
+              "description": "Developing",
+              "points": 4,
+              "long_description": "Participates in teamwork with some gaps in coordination."
+            },
+            {
+              "id": "rating-cs5a-beginning",
+              "description": "Beginning",
+              "points": 2,
+              "long_description": "Shows limited evidence of contributing to the team."
+            },
+            {
+              "id": "rating-cs5a-no-marks",
+              "description": "No Marks",
+              "points": 0,
+              "long_description": "No evidence of teamwork was demonstrated."
             }
           ]
         }
@@ -4156,6 +4626,63 @@
                 "description": "Beginning",
                 "long_description": "Hard to follow, with little or no input validation.",
                 "points": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "version-91531-1",
+      "assignment_id": 91531,
+      "revision_number": 1,
+      "retrieved_at": "2025-12-10T15:00:00Z",
+      "payload": {
+        "id": 91531,
+        "course_id": 91011,
+        "name": "Final Project Submission",
+        "description": "<p>Build a small campus-event planning application as a team. Submit a working prototype, describe each team role and contribution, and explain how the team resolved a design disagreement.</p>",
+        "points_possible": 8,
+        "use_rubric_for_grading": true,
+        "rubric_settings": {
+          "points_possible": 8
+        },
+        "rubric": [
+          {
+            "id": "crit-cs5a-teamwork",
+            "description": "5.a: Cooperates in harmony on a multidisciplinary team",
+            "long_description": "Assess how the student collaborates with teammates who have different roles and responsibilities.",
+            "points": 8,
+            "ratings": [
+              {
+                "id": "rating-cs5a-exemplary",
+                "description": "Exemplary",
+                "points": 8,
+                "long_description": "Coordinates work across roles and helps the team resolve disagreements."
+              },
+              {
+                "id": "rating-cs5a-proficient",
+                "description": "Proficient",
+                "points": 6,
+                "long_description": "Works reliably with teammates and communicates decisions."
+              },
+              {
+                "id": "rating-cs5a-developing",
+                "description": "Developing",
+                "points": 4,
+                "long_description": "Participates in teamwork with some gaps in coordination."
+              },
+              {
+                "id": "rating-cs5a-beginning",
+                "description": "Beginning",
+                "points": 2,
+                "long_description": "Shows limited evidence of contributing to the team."
+              },
+              {
+                "id": "rating-cs5a-no-marks",
+                "description": "No Marks",
+                "points": 0,
+                "long_description": "No evidence of teamwork was demonstrated."
               }
             ]
           }
@@ -8711,6 +9238,558 @@
           "comment": "Fictional feedback: review input validation and document the tests."
         }
       ]
+    },
+    {
+      "id": 104000,
+      "assignment_id": 91531,
+      "user_id": 92021,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": [
+        {
+          "comment": "The decision log and handoff notes show how you coordinated across roles."
+        }
+      ]
+    },
+    {
+      "id": 104001,
+      "assignment_id": 91531,
+      "user_id": 92022,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104002,
+      "assignment_id": 91531,
+      "user_id": 92023,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104003,
+      "assignment_id": 91531,
+      "user_id": 92024,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104004,
+      "assignment_id": 91531,
+      "user_id": 92025,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104005,
+      "assignment_id": 91531,
+      "user_id": 92026,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104006,
+      "assignment_id": 91531,
+      "user_id": 92027,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104007,
+      "assignment_id": 91531,
+      "user_id": 92028,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104008,
+      "assignment_id": 91531,
+      "user_id": 92029,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104009,
+      "assignment_id": 91531,
+      "user_id": 92030,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104010,
+      "assignment_id": 91531,
+      "user_id": 92031,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104011,
+      "assignment_id": 91531,
+      "user_id": 92032,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104012,
+      "assignment_id": 91531,
+      "user_id": 92033,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": [
+        {
+          "comment": "You explained how teammates contributed and reviewed the final decision together."
+        }
+      ]
+    },
+    {
+      "id": 104013,
+      "assignment_id": 91531,
+      "user_id": 92034,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104014,
+      "assignment_id": 91531,
+      "user_id": 92035,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104015,
+      "assignment_id": 91531,
+      "user_id": 92036,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104016,
+      "assignment_id": 91531,
+      "user_id": 92037,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104017,
+      "assignment_id": 91531,
+      "user_id": 92038,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104018,
+      "assignment_id": 91531,
+      "user_id": 92039,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104019,
+      "assignment_id": 91531,
+      "user_id": 92040,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104020,
+      "assignment_id": 91531,
+      "user_id": 92041,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104021,
+      "assignment_id": 91531,
+      "user_id": 92042,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104022,
+      "assignment_id": 91531,
+      "user_id": 92043,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104023,
+      "assignment_id": 91531,
+      "user_id": 92044,
+      "score": 8,
+      "grade": "8",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-exemplary",
+          "points": 8,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104024,
+      "assignment_id": 91531,
+      "user_id": 92045,
+      "score": 6,
+      "grade": "6",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-proficient",
+          "points": 6,
+          "comments": ""
+        }
+      },
+      "submission_comments": [
+        {
+          "comment": "You worked reliably with your teammates. Explain how they resolved disagreements across roles."
+        }
+      ]
+    },
+    {
+      "id": 104025,
+      "assignment_id": 91531,
+      "user_id": 92046,
+      "score": 6,
+      "grade": "6",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-proficient",
+          "points": 6,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104026,
+      "assignment_id": 91531,
+      "user_id": 92047,
+      "score": 6,
+      "grade": "6",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-proficient",
+          "points": 6,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104027,
+      "assignment_id": 91531,
+      "user_id": 92048,
+      "score": 6,
+      "grade": "6",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-proficient",
+          "points": 6,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104028,
+      "assignment_id": 91531,
+      "user_id": 92049,
+      "score": 6,
+      "grade": "6",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-proficient",
+          "points": 6,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
+    },
+    {
+      "id": 104029,
+      "assignment_id": 91531,
+      "user_id": 92050,
+      "score": 6,
+      "grade": "6",
+      "workflow_state": "graded",
+      "missing": false,
+      "excused": false,
+      "rubric_assessment": {
+        "crit-cs5a-teamwork": {
+          "rating_id": "rating-cs5a-proficient",
+          "points": 6,
+          "comments": ""
+        }
+      },
+      "submission_comments": []
     }
   ],
   "student_groups": [
@@ -8885,6 +9964,46 @@
       "confirmed": true,
       "confirmed_by": "faculty-1",
       "source": "mock_university_roster"
+    },
+    {
+      "id": "group-cmpsc475-fall-2025-cs",
+      "course_id": "course-cmpsc475-fall-2025",
+      "program_id": "CS",
+      "confirmed": true,
+      "confirmed_by": "faculty-1",
+      "source": "mock_university_roster",
+      "student_ids": [
+        "student-21",
+        "student-22",
+        "student-23",
+        "student-24",
+        "student-25",
+        "student-26",
+        "student-27",
+        "student-28",
+        "student-29",
+        "student-30",
+        "student-31",
+        "student-32",
+        "student-33",
+        "student-34",
+        "student-35",
+        "student-36",
+        "student-37",
+        "student-38",
+        "student-39",
+        "student-40",
+        "student-41",
+        "student-42",
+        "student-43",
+        "student-44",
+        "student-45",
+        "student-46",
+        "student-47",
+        "student-48",
+        "student-49",
+        "student-50"
+      ]
     }
   ],
   "assessments": [
@@ -9483,6 +10602,26 @@
         "evidence-30-middle",
         "evidence-30-low"
       ]
+    },
+    {
+      "id": "cmpsc475-fall-2025-5a",
+      "course_id": "course-cmpsc475-fall-2025",
+      "semester_id": "fall-2025",
+      "faculty_id": "faculty-1",
+      "assignment_id": 91531,
+      "assignment_version_id": "version-91531-1",
+      "criterion_id": "crit-cs5a-teamwork",
+      "indicator_id": "pi-demo-cs-5a",
+      "student_group_id": "group-cmpsc475-fall-2025-cs",
+      "schedule_id": "schedule-fall-2025-cs",
+      "status": "draft",
+      "due_on": "2025-12-12",
+      "evidence_ids": [
+        "evidence-cmpsc475-fall-2025-5a-high",
+        "evidence-cmpsc475-fall-2025-5a-middle",
+        "evidence-cmpsc475-fall-2025-5a-low"
+      ],
+      "faculty_explanation": "In this fictional recreation, 24 students reached Exemplary and six reached Proficient. The evidence includes two distinct examples tied at eight points and one six-point example."
     }
   ],
   "evidence": [
@@ -10655,6 +11794,45 @@
       "media_type": "text/plain",
       "content": "Fictional student work for interface testing only. Implements a small input-validation routine.",
       "instructor_feedback": "Fictional feedback: explain validation choices and include edge-case tests."
+    },
+    {
+      "id": "evidence-cmpsc475-fall-2025-5a-high",
+      "assessment_id": "cmpsc475-fall-2025-5a",
+      "submission_id": 104000,
+      "student_id": "student-21",
+      "band": "high",
+      "selected": true,
+      "file_available": false,
+      "filename": "demo-cmpsc475-teamwork-high.txt",
+      "media_type": "text/plain",
+      "content": "The fictional team used a shared decision log to reconcile competing calendar layouts and tested the agreed design together.",
+      "instructor_feedback": "The decision log and handoff notes show how you coordinated across roles."
+    },
+    {
+      "id": "evidence-cmpsc475-fall-2025-5a-middle",
+      "assessment_id": "cmpsc475-fall-2025-5a",
+      "submission_id": 104012,
+      "student_id": "student-33",
+      "band": "middle",
+      "selected": true,
+      "file_available": false,
+      "filename": "demo-cmpsc475-teamwork-middle.txt",
+      "media_type": "text/plain",
+      "content": "The fictional team rotated its review lead and used a checklist to agree on how to confirm reservations.",
+      "instructor_feedback": "You explained how teammates contributed and reviewed the final decision together."
+    },
+    {
+      "id": "evidence-cmpsc475-fall-2025-5a-low",
+      "assessment_id": "cmpsc475-fall-2025-5a",
+      "submission_id": 104024,
+      "student_id": "student-45",
+      "band": "low",
+      "selected": true,
+      "file_available": false,
+      "filename": "demo-cmpsc475-teamwork-low.txt",
+      "media_type": "text/plain",
+      "content": "The fictional team divided interface and data tasks and recorded who finished each part.",
+      "instructor_feedback": "You worked reliably with your teammates. Explain how they resolved disagreements across roles."
     }
   ],
   "peer_reviews": [
@@ -11209,6 +12387,14 @@
       "owner_id": "coordinator-1",
       "title": "Fall assessment collection",
       "due_on": "2026-12-10"
+    },
+    {
+      "id": "schedule-fall-2025-cs",
+      "semester_id": "fall-2025",
+      "program_id": "CS",
+      "owner_id": "coordinator-1",
+      "title": "CMPSC 475 teamwork assessment (fictional example)",
+      "due_on": "2025-12-12"
     }
   ],
   "improvement_actions": [
