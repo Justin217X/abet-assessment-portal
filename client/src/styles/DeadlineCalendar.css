@@ -1,0 +1,51 @@
+/**
+ * File: DeadlineCalendar.css
+ * Purpose: Shares calendar spacing, tabs and deadline colors across dashboards.
+ */
+@reference "../index.css";
+/* Calendar and deadline list share one panel, with the view tabs below it. */
+.faculty-calendar-card { @apply flex min-w-0 flex-col; }
+.faculty-calendar-panel { @apply h-[220px] min-h-0 overflow-y-auto; }
+.faculty-calendar { @apply flex h-full flex-col px-3 py-2; }
+.faculty-calendar-month { @apply flex shrink-0 items-center justify-between gap-2 pb-1 text-sm; }
+.faculty-calendar-month button { @apply grid size-6 place-items-center rounded-full bg-blue-50 text-xl leading-none text-blue-900; }
+.faculty-calendar-month button:hover { @apply bg-blue-100; }
+.faculty-calendar table { @apply w-full flex-1 table-fixed border-collapse text-center text-xs; }
+.faculty-calendar th { @apply h-5 text-[10px] font-medium text-slate-500; }
+.faculty-calendar td { @apply p-0; }
+.faculty-calendar td button { @apply relative mx-auto grid size-6 place-items-center rounded-full text-xs text-slate-700; }
+.faculty-calendar td button:hover { @apply bg-blue-100; }
+.faculty-calendar td button.is-today { @apply ring-1 ring-blue-600; }
+.faculty-calendar td button.has-deadline { @apply font-bold; }
+.faculty-calendar .faculty-calendar-overdue,
+.faculty-calendar .faculty-calendar-urgent { @apply bg-red-50 text-red-800; }
+.faculty-calendar .faculty-calendar-soon { @apply bg-amber-50 text-amber-900; }
+.faculty-calendar .faculty-calendar-later { @apply bg-blue-50 text-blue-800; }
+.faculty-calendar-dot { @apply absolute bottom-0 size-1 rounded-full bg-current; }
+.faculty-calendar-legend { @apply shrink-0 pt-1 text-center text-[10px] text-slate-500; }
+.faculty-calendar-footer { @apply flex shrink-0 items-center justify-between gap-2 border-t border-slate-200 px-3; }
+.faculty-calendar-footer [role="tablist"] { @apply flex gap-3; }
+.faculty-calendar-footer [role="tab"] { @apply border-b-2 border-transparent py-2 text-xs font-semibold text-slate-500; }
+.faculty-calendar-footer [role="tab"][aria-selected="true"] { @apply border-blue-700 text-blue-800; }
+.faculty-calendar-footer [role="tab"] span { @apply rounded-full bg-blue-50 px-1.5 text-[10px]; }
+.faculty-calendar-view-all { @apply text-[11px] font-semibold text-blue-700; }
+.faculty-calendar-list-heading { @apply sticky top-0 z-10 flex items-center justify-between gap-2 bg-white px-3 py-2 text-xs; }
+.faculty-calendar-list-heading button { @apply text-blue-700 underline; }
+.faculty-calendar-deadlines .faculty-calendar-task { @apply text-left text-xs font-semibold text-blue-900 hover:underline; }
+.faculty-calendar-deadlines li > div { @apply !flex-col !items-start; }
+.faculty-calendar-deadlines li > div > span { @apply text-[10px] text-slate-500; }
+
+.deadline-calendar .faculty-deadlines { @apply grid gap-2 px-3 py-2; }
+.deadline-calendar .faculty-deadlines li { @apply flex gap-2 rounded-md border-0 border-l-4 bg-white px-2 py-2 shadow-sm; }
+.deadline-calendar .faculty-deadlines time { @apply shrink-0 self-start rounded bg-blue-50 px-2 py-1 text-[10px] font-semibold; }
+.deadline-calendar .faculty-deadlines li > div { @apply flex min-w-0 flex-col items-start gap-1; }
+.deadline-calendar .faculty-deadlines li > div > span { @apply text-[10px] text-slate-500; }
+.deadline-calendar .faculty-deadline-label { @apply text-[10px] font-semibold; }
+.deadline-calendar .faculty-deadline-overdue,
+.deadline-calendar .faculty-deadline-urgent { @apply border-l-red-500; }
+.deadline-calendar .faculty-deadline-overdue .faculty-deadline-label,
+.deadline-calendar .faculty-deadline-urgent .faculty-deadline-label { @apply text-red-700; }
+.deadline-calendar .faculty-deadline-soon { @apply border-l-amber-500; }
+.deadline-calendar .faculty-deadline-soon .faculty-deadline-label { @apply text-amber-800; }
+.deadline-calendar .faculty-deadline-later { @apply border-l-blue-500; }
+.deadline-calendar .faculty-deadline-later .faculty-deadline-label { @apply text-blue-800; }

@@ -1,320 +1,872 @@
 /**
  * File: FacultyDashboard.css
- * Purpose: Styles Faculty courses, tasks, deadlines, and report lists.
+ * Purpose: Styles the compact Faculty dashboard and expandable record lists.
  *
- * Notes:
- * - Change Faculty spacing and scrolling in this file.
- * - Change shared dashboard styles in DashboardStyles.css.
- * - Change shared colors and fonts in index.css.
- * - Change university names and images in branding.ts.
- *
- * !!! Later rules override some earlier sizes and layouts.
- * Check the lower sections before changing a value near the top. [SD]
+ * Change shared colors and fonts in index.css and branding in branding.ts.
+ * Shared dashboard styles stay in DashboardStyles.css.
+ * Expandable content and page links are defined in FacultyDashboard.tsx.
  */
-
 @reference "../index.css";
 
-/* Faculty dashboard columns and cards. */
-.faculty-columns {
-    @apply grid;
-    @apply [grid-template-columns:minmax(190px,_.85fr)_minmax(0,_2.35fr)_minmax(220px,_1fr)];
-    @apply gap-5 items-start;
-}
-.faculty-column {
-    @apply grid gap-5 min-w-0;
-}
-.faculty-welcome {
-    @apply [padding:20px_16px];
-    @apply flex items-center gap-3;
-    @apply [background:var(--faculty-tint)];
-}
-.faculty-welcome p {
-    @apply text-xs;
-    @apply [margin-top:5px];
-}
-.faculty-avatar {
-    @apply grid place-items-center shrink-0;
-    @apply [width:42px];
-    @apply [height:42px];
-    @apply rounded-full;
-    @apply [background:var(--faculty-surface)];
-    @apply text-xl font-bold;
+/* Keep the profile badge on all Faculty pages. */
+.faculty-header-avatar {
+    @apply grid size-[34px] shrink-0 place-items-center rounded-full font-bold;
+    @apply [background:var(--faculty-surface)] [color:var(--faculty-primary)];
 }
 
-/* Course cards. Later rules keep them in one scrolling row. */
-.faculty-course-grid {
-    @apply grid;
-    @apply [grid-template-columns:repeat(4,_minmax(0,_1fr))];
-    @apply p-[18px] gap-2.5;
+/* Keep the campus photo and semester choice together in the shared banner. */
+.faculty-dashboard-heading { @apply relative; }
+.faculty-dashboard-heading .campus-banner-content { @apply pr-52; }
+.faculty-dashboard-heading > label {
+    @apply absolute right-6 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1 text-xs font-semibold text-white;
 }
-.faculty-course {
-    @apply [border:1px_solid_var(--faculty-border)];
-    @apply rounded-[7px] overflow-hidden;
-    @apply [background:var(--faculty-background)];
+.faculty-dashboard-heading select {
+    @apply rounded-md border border-white/40 bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm;
 }
-.faculty-course-code {
-    @apply [padding:9px_10px];
-    @apply [background:var(--faculty-primary)];
-    @apply text-white text-xs font-bold;
+/* Navy accents separate the work area from the quieter supporting sections. */
+.faculty-dashboard-view .faculty-card { @apply rounded-xl shadow-sm; }
+.faculty-dashboard-view .faculty-dashboard-main > .faculty-card { @apply border-t-[3px] [border-top-color:var(--faculty-primary)]; }
+.faculty-dashboard-view .faculty-card-heading,
+.faculty-dashboard-view .faculty-card > h2 { @apply bg-slate-100; }
+.faculty-dashboard-view .faculty-card-heading .portal-icon,
+.faculty-dashboard-view .faculty-card > h2 .portal-icon { @apply text-blue-700; }
+.faculty-dashboard-view .faculty-progress-strip { @apply border-blue-200 bg-blue-50 shadow-sm; }
+.faculty-dashboard-view .faculty-progress-track span { @apply bg-gradient-to-r from-blue-800 to-blue-500; }
+.faculty-dashboard-view .faculty-disclosure { @apply rounded-xl shadow-sm; }
+.faculty-dashboard-view .faculty-disclosure > summary:hover { @apply bg-blue-50; }
+.faculty-dashboard-view .faculty-disclosure summary > .portal-icon:first-child {
+    @apply box-content rounded-lg bg-blue-50 p-2 text-blue-800;
 }
-.faculty-course > div {
-    @apply [padding:12px_10px];
-}
-.faculty-course h3 {
-    @apply [line-height:1.35];
-    @apply [min-height:40px];
-}
-.faculty-course > div > p {
-    @apply [margin-top:10px];
-    @apply text-xs;
-    @apply [color:#52637a];
-}
+.faculty-dashboard-view .faculty-disclosure-count { @apply rounded-full bg-slate-100 px-2 py-1 font-medium; }
+.faculty-dashboard-view .faculty-action { @apply shadow-sm; }
+.faculty-dashboard-view .faculty-task:hover { @apply bg-slate-50; }
+.faculty-dashboard-view .faculty-deadlines time { @apply border border-blue-100 bg-blue-50 text-blue-900; }
+.faculty-dashboard-view .faculty-peer-summary strong { @apply text-blue-800; }
+.faculty-dashboard-view .faculty-toolbar { @apply gap-2 py-2; }
+.faculty-dashboard-view .faculty-toolbar nav { @apply gap-1 overflow-visible; }
+.faculty-dashboard-view .faculty-toolbar nav button { @apply shrink py-2 [padding-inline:clamp(5px,1vw,14px)] text-[clamp(11px,1vw,14px)]; }
+.faculty-dashboard-view .faculty-card-heading::before,
+.faculty-dashboard-view .faculty-card > h2::before { @apply hidden; }
+.faculty-dashboard-view .faculty-card-heading,
+.faculty-dashboard-view .faculty-card > h2 { @apply px-4 py-3; }
+.faculty-dashboard-view .faculty-card h2 { @apply text-base; }
+.faculty-dashboard-view .faculty-card h3 { @apply text-sm; }
 
-/* Assessment tasks, due dates, and action buttons. */
-.faculty-task-list {
-    @apply [padding:0_18px];
+/* Progress remains visible without a separate legend or summary column. */
+.faculty-dashboard-content { @apply grid gap-4; }
+.faculty-progress-strip {
+    @apply grid grid-cols-[auto_1fr_auto_minmax(8rem,1.2fr)] items-center gap-4 rounded-lg border px-4 py-3;
+    @apply [background:var(--faculty-surface)] [border-color:var(--faculty-border)];
 }
+.faculty-progress-strip h2 { @apply text-base font-bold; }
+.faculty-progress-strip p { @apply text-sm; }
+.faculty-progress-strip > strong { @apply text-xl tabular-nums; }
+.faculty-progress-track { @apply h-2.5 overflow-hidden rounded-full bg-slate-200; }
+.faculty-progress-track span { @apply block h-full rounded-full [background:var(--faculty-action)]; }
+
+/* Priority work and two short summaries form the initial view. */
+.faculty-dashboard-grid { @apply grid grid-cols-[minmax(0,2.1fr)_minmax(16rem,1fr)] items-start gap-4; }
+.faculty-dashboard-main,
+.faculty-dashboard-aside { @apply grid min-w-0 gap-3; }
+.faculty-card-heading > span { @apply text-xs text-slate-600; }
+.faculty-task-list { @apply px-4; }
 .faculty-task {
-    @apply [padding:20px_0];
-    @apply [border-bottom:1px_solid_var(--faculty-border)];
-    @apply grid gap-3.5;
+    @apply grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-3 border-b py-3;
+    @apply [border-color:var(--faculty-border)];
 }
-.faculty-task:last-child {
-    @apply border-b-0;
-}
-.faculty-task-heading {
-    @apply flex flex-wrap gap-2 items-center;
-}
-.faculty-task > div > p:last-child {
-    @apply text-[13px];
-    @apply [margin-top:6px];
-}
-.faculty-status {
-    @apply inline-block;
-    @apply [padding:2px_8px];
-    @apply rounded-[5px] text-[11px] font-bold;
-}
-.faculty-status-ready {
-    @apply [background:#e9f4e9];
-    @apply [color:#245b2a];
-}
-.faculty-status-attention {
-    @apply [background:#fff2d8];
-    @apply [color:#775010];
-}
-.faculty-task-action {
-    @apply flex flex-wrap items-center justify-between gap-2.5;
-}
-.faculty-task-action p {
-    @apply [color:#52637a];
-    @apply text-xs;
-}
-.faculty-task-action time {
-    @apply [color:var(--faculty-text)];
-    @apply font-bold;
-}
-.faculty-action {
-    @apply [padding:9px_14px];
-    @apply [background:var(--faculty-action)];
-    @apply text-white rounded-md text-xs font-bold;
-}
-.faculty-action:hover {
-    @apply [filter:brightness(.9)];
-}
+.faculty-task:last-child { @apply border-b-0; }
+.faculty-task-title { @apply min-w-0; }
+.faculty-task-title p { @apply mb-0.5 text-xs font-semibold text-slate-600; }
+.faculty-task-title h3 { @apply font-semibold leading-snug; }
+.faculty-task time { @apply whitespace-nowrap text-xs tabular-nums; }
+.faculty-status { @apply inline-block rounded-md px-2 py-1 text-xs font-semibold capitalize; }
+.faculty-status-ready { @apply bg-teal-50 text-teal-900; }
+.faculty-status-attention { @apply bg-amber-50 text-amber-900; }
+.faculty-action { @apply rounded-md px-3 py-2 text-xs font-semibold text-white [background:var(--faculty-action)]; }
+.faculty-action:hover { @apply brightness-90; }
+.faculty-panel-footer { @apply flex flex-wrap items-center justify-between gap-2 px-4 pb-3 pt-1 text-xs text-slate-600; }
+.faculty-panel-empty { @apply px-4 py-3 text-sm text-slate-600; }
+.faculty-deadlines { @apply list-none px-4; }
+.faculty-deadlines li { @apply flex items-center gap-3 border-b py-3 text-sm [border-color:var(--faculty-border)]; }
+.faculty-deadlines li:last-child { @apply border-b-0; }
+.faculty-deadlines time { @apply shrink-0 rounded bg-blue-50 px-2 py-1 text-xs font-semibold tabular-nums; }
+.faculty-peer-summary { @apply grid gap-2 p-4; }
+.faculty-peer-summary p { @apply text-lg; }
+.faculty-peer-summary strong { @apply text-3xl font-bold tabular-nums; }
+.faculty-peer-summary > span { @apply text-xs text-slate-600; }
+.faculty-secondary-action { @apply mt-1 rounded-md border px-3 py-2 text-sm font-semibold [border-color:var(--faculty-primary)] [color:var(--faculty-primary)]; }
+.faculty-secondary-action:hover { @apply [background:var(--faculty-tint)]; }
 
-/* Upcoming deadline list. */
-.faculty-deadlines {
-    @apply [padding:0_16px];
-    @apply list-none;
-}
-.faculty-deadlines li {
-    @apply flex gap-3 items-start;
-    @apply [padding:17px_0];
-    @apply [border-bottom:1px_solid_var(--faculty-border)];
-    @apply text-[13px];
-}
-.faculty-deadlines li:last-child {
-    @apply border-0;
-}
-.faculty-deadlines time {
-    @apply shrink-0;
-    @apply [padding:3px_7px];
-    @apply rounded;
-    @apply [background:var(--faculty-tint)];
-    @apply text-xs font-bold;
-}
-.faculty-deadlines small {
-    @apply block;
-    @apply [margin-top:3px];
-    @apply [color:#52637a];
-    @apply text-[11px];
-}
+/* Native details controls support keyboard use and show their open state. */
+.faculty-expandable-list { @apply grid gap-2; }
+.faculty-disclosure { @apply min-w-0 overflow-hidden rounded-lg border [border-color:var(--faculty-border)] [background:var(--faculty-surface)]; }
+.faculty-disclosure > summary { @apply flex cursor-pointer list-none items-center gap-3 px-4 py-3.5; }
+.faculty-disclosure > summary::-webkit-details-marker { display: none; }
+.faculty-disclosure > summary:focus-visible { @apply outline-2 outline-offset-[-3px] [outline-color:var(--faculty-action)]; }
+.faculty-disclosure summary h2 { @apply text-base font-semibold; }
+.faculty-disclosure-count { @apply text-xs text-slate-600; }
+.faculty-disclosure-hint { @apply ml-auto whitespace-nowrap text-xs; }
+.faculty-disclosure-chevron { @apply shrink-0; }
+.faculty-disclosure[open] .faculty-disclosure-chevron { @apply rotate-180; }
+.faculty-disclosure .faculty-when-open { @apply hidden; }
+.faculty-disclosure[open] .faculty-when-open { @apply inline; }
+.faculty-disclosure[open] .faculty-when-closed { @apply hidden; }
+.faculty-disclosure[open] > summary { @apply border-b [border-color:var(--faculty-border)] [background:var(--faculty-tint)]; }
+.faculty-disclosure-body { @apply grid min-w-0 gap-3 p-3; }
+.faculty-list-search { @apply flex items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm [border-color:var(--faculty-border)]; }
+.faculty-list-search input { @apply min-w-0 flex-1 bg-transparent outline-none; }
+.faculty-list-search:focus-within { @apply outline-2 [outline-color:var(--faculty-action)]; }
+.faculty-course-grid { @apply flex min-w-0 flex-nowrap gap-2 overflow-x-auto pb-2; }
+.faculty-course { @apply w-44 shrink-0 overflow-hidden rounded-md border [border-color:var(--faculty-border)] [background:var(--faculty-background)]; }
+.faculty-course-code { @apply px-3 py-2 text-xs font-bold text-white [background:var(--faculty-primary)]; }
+.faculty-course > div { @apply grid gap-2 p-3; }
+.faculty-course h3 { @apply text-sm font-semibold; }
+.faculty-course > div > p { @apply flex items-center gap-1.5 text-xs text-slate-600; }
+.faculty-record-scroll { @apply max-h-[min(16rem,32dvh)] overflow-y-auto [scrollbar-gutter:stable] [overscroll-behavior-y:contain]; }
+.faculty-recent-report { @apply flex items-center justify-between gap-3 border-b py-2.5 [border-color:var(--faculty-border)]; }
+.faculty-recent-report:last-child { @apply border-b-0; }
+.faculty-recent-report h3 { @apply text-sm font-semibold; }
+.faculty-recent-report p { @apply text-xs text-slate-600; }
+.faculty-sample-download { @apply inline-flex shrink-0 items-center gap-1 text-xs text-slate-500; }
+.faculty-portal .faculty-sample-download:disabled { @apply cursor-not-allowed; }
+.faculty-activity-list { @apply list-none; }
+.faculty-activity-list li { @apply border-b py-2.5 [border-color:var(--faculty-border)]; }
+.faculty-activity-list li:last-child { @apply border-b-0; }
+.faculty-activity-list h3 { @apply text-sm font-semibold; }
+.faculty-activity-list p { @apply text-xs; }
+.faculty-activity-list .faculty-activity-meta { @apply mt-1 text-slate-600; }
+.faculty-activity-list span,
+.faculty-activity-note { @apply text-[11px] text-slate-500; }
 
-/* Numbered reporting instructions. */
-.faculty-steps {
-    @apply [padding:16px_18px_16px_36px];
-    @apply list-decimal text-[13px];
+/* Retain two columns on tablets; stack them where readable widths no longer fit. */
+@media (max-width: 1050px) {
+    .faculty-progress-strip { @apply grid-cols-[auto_auto_auto_minmax(6rem,1fr)]; }
+    .faculty-dashboard-grid { @apply grid-cols-[minmax(0,1fr)_minmax(14rem,.65fr)] gap-3; }
+    .faculty-task { @apply grid-cols-[minmax(0,1fr)_auto_auto] gap-x-2 gap-y-1.5 py-2.5; }
+    .faculty-task-title { @apply col-span-full flex flex-wrap items-baseline gap-x-2; }
+    .faculty-task-title p { @apply mb-0; }
+    .faculty-task .faculty-status { @apply col-start-1 row-start-2 justify-self-start; }
+    .faculty-task time { @apply col-start-2 row-start-2; }
+    .faculty-task .faculty-action { @apply col-start-3 row-start-2; }
 }
-.faculty-steps li {
-    @apply [padding:7px_0_7px_4px];
-}
-.faculty-steps li::marker {
-    @apply font-bold;
-    @apply [color:var(--faculty-action)];
-}
-@media (max-width: 1200px) {
-    .faculty-columns {
-        @apply [grid-template-columns:minmax(180px,_.8fr)_minmax(0,_2fr)];
-    }
-    .faculty-columns > aside:last-child {
-        @apply col-span-full;
-        @apply [grid-template-columns:repeat(3,_minmax(0,_1fr))];
-    }
-    .faculty-course-grid {
-        @apply [grid-template-columns:repeat(2,_minmax(0,_1fr))];
-    }
+@media (min-width: 701px) and (max-height: 820px) {
+
+    .faculty-dashboard-view .faculty-toolbar { @apply py-1; }
+    .faculty-dashboard-content,
+    .faculty-dashboard-grid { @apply gap-2; }
+    .faculty-dashboard-view .faculty-progress-strip { @apply py-2; }
+    .faculty-dashboard-view .faculty-card-heading,
+    .faculty-dashboard-view .faculty-card > h2 { @apply py-2; }
+    .faculty-task { @apply py-2; }
+    .faculty-disclosure > summary { @apply py-1.5; }
+    .faculty-dashboard-view .faculty-disclosure summary > .portal-icon:first-child { @apply p-1; }
+    .faculty-dashboard-main,
+    .faculty-expandable-list { @apply gap-1.5; }
+    .faculty-task { @apply gap-y-1 py-1.5; }
+    .faculty-action { @apply py-1.5; }
 }
 @media (max-width: 700px) {
-    .faculty-columns {
-        @apply [grid-template-columns:minmax(0,_1fr)];
-    }
-    .faculty-main-column {
-        @apply row-start-1;
-    }
-    .faculty-columns > aside:last-child {
-        @apply [grid-template-columns:minmax(0,_1fr)];
-    }
+    .faculty-dashboard-view .faculty-header { @apply flex-nowrap gap-2 px-4 py-3; }
+    .faculty-dashboard-view .faculty-brand { @apply gap-2 text-[15px]; }
+    .faculty-dashboard-view .faculty-header-actions { @apply shrink-0 gap-0; }
+    .faculty-dashboard-view .faculty-header-actions button { @apply px-2 py-1 text-[11px]; }
+    .faculty-dashboard-heading .campus-banner-content { @apply !pr-36; }
+    .faculty-dashboard-heading > label { @apply right-4; }
+    .faculty-dashboard-heading select { @apply px-2 text-xs; }
+    .faculty-dashboard-grid { @apply grid-cols-1; }
+    .faculty-dashboard-aside { @apply grid-cols-2 items-start; }
+    .faculty-progress-strip { @apply grid-cols-[1fr_auto] gap-2; }
+    .faculty-progress-strip h2,
+    .faculty-progress-track { @apply col-span-full; }
+    .faculty-progress-strip > strong { @apply text-lg; }
+    .faculty-disclosure summary { @apply gap-2 px-3; }
+    .faculty-disclosure-hint { @apply text-[11px]; }
+    .faculty-dashboard-view .faculty-toolbar nav .portal-icon { @apply hidden; }
+    .faculty-dashboard-view .faculty-toolbar nav button { @apply flex-1 whitespace-normal px-1 text-center text-[10px] leading-tight; }
 }
-.faculty-task h3 {
-    @apply inline-flex items-center gap-2;
-}
-.faculty-status .portal-icon {
-    @apply [width:13px];
-    @apply [height:13px];
-}
-.faculty-course-code,
-.faculty-course > div > p,
-.faculty-action {
-    @apply flex items-center gap-2;
-}
-.faculty-course > div > p {
-    @apply items-start;
-}
-.faculty-course .portal-icon {
-    @apply [margin-top:2px];
-}
-.faculty-course {
-    @apply [min-height:156px];
-}
-.faculty-course-code {
-    @apply [padding-top:12px];
-    @apply [padding-bottom:12px];
-}
-.faculty-course > div {
-    @apply [padding-top:16px];
-    @apply [padding-bottom:16px];
-}
-.faculty-empty-icon {
-    @apply grid place-items-center;
-    @apply [width:38px];
-    @apply [height:38px];
-    @apply rounded-lg;
-    @apply [background:var(--faculty-tint)];
-    @apply [color:var(--faculty-primary)];
-    @apply text-xl;
-}
-.faculty-task-action .faculty-action {
-    @apply whitespace-nowrap;
-}
-@media (min-width: 1350px) {
-    .faculty-task {
-        @apply [grid-template-columns:minmax(0,_1fr)_auto];
-        @apply items-center;
-        @apply gap-5;
-    }
-    .faculty-task-action {
-        @apply grid;
-        @apply justify-items-end;
-        @apply gap-2.5;
-    }
+@media (max-width: 430px) {
+    .faculty-dashboard-aside { @apply grid-cols-1; }
+    .faculty-disclosure-count { @apply hidden; }
 }
 
-/* Profile initials and recent report list. Keep these styles with real data. */
-.faculty-header-avatar {
-    @apply grid place-items-center;
-    @apply [width:34px];
-    @apply [height:34px];
-    @apply rounded-full;
-    @apply [background:var(--faculty-surface)];
-    @apply [color:var(--faculty-primary)];
-    @apply font-bold;
+/* Summary colors separate assessment counts without adding more detail to the page. */
+.faculty-summary-grid { @apply grid grid-cols-4 gap-3; }
+.faculty-summary-card { @apply flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm; }
+.faculty-summary-icon { @apply grid size-10 shrink-0 place-items-center rounded-xl; }
+.faculty-summary-card strong { @apply text-2xl font-bold leading-none tabular-nums text-slate-900; }
+.faculty-summary-card h2 { @apply mt-1 text-xs font-medium text-slate-600; }
+.faculty-summary-blue .faculty-summary-icon { @apply bg-blue-100 text-blue-800; }
+.faculty-summary-amber .faculty-summary-icon { @apply bg-amber-100 text-amber-800; }
+.faculty-summary-teal .faculty-summary-icon { @apply bg-teal-100 text-teal-800; }
+.faculty-summary-violet .faculty-summary-icon { @apply bg-violet-100 text-violet-800; }
+.faculty-dashboard-view .faculty-progress-strip { @apply gap-3 border-0 bg-transparent px-1 py-1 shadow-none; }
+.faculty-dashboard-view .faculty-progress-strip h2 { @apply text-sm; }
+.faculty-dashboard-view .faculty-progress-strip > strong { @apply text-base; }
+.faculty-dashboard-view .faculty-priority-card { @apply border-t-0; }
+.faculty-dashboard-view .faculty-card-heading,
+.faculty-dashboard-view .faculty-card > h2 { @apply border-b-0 bg-white; }
+.faculty-dashboard-view .faculty-card-heading { @apply rounded-t-xl; }
+.faculty-dashboard-view .faculty-task-list { @apply pb-1; }
+.faculty-dashboard-view .faculty-card-heading h2 .portal-icon { @apply rounded-md bg-blue-50 p-1 box-content; }
+.faculty-dashboard-view .faculty-dashboard-aside .faculty-card:first-child { @apply bg-blue-50/40; }
+.faculty-dashboard-view .faculty-dashboard-aside .faculty-card:last-child { @apply bg-violet-50/40; }
+@media (min-width: 701px) {
+    .faculty-expandable-list { @apply grid-cols-3 items-start; }
+    .faculty-disclosure[open] { @apply col-span-full; }
+    .faculty-disclosure > summary { @apply flex-wrap gap-1.5 px-3; }
+    .faculty-disclosure summary h2 { @apply text-sm; }
+    .faculty-disclosure-count { @apply hidden; }
+    .faculty-disclosure-hint { @apply hidden; }
+    .faculty-disclosure-chevron { @apply ml-auto; }
 }
-.faculty-recent-reports {
-    @apply [padding:0_18px];
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-summary-card { @apply gap-2 px-3 py-2; }
+    .faculty-summary-icon { @apply size-8; }
+    .faculty-summary-card strong { @apply text-xl; }
+    .faculty-dashboard-view .faculty-card-heading { @apply py-1.5; }
 }
-.faculty-recent-report {
-    @apply flex flex-wrap items-center gap-3;
-    @apply [padding:16px_0];
-    @apply [border-bottom:1px_solid_var(--faculty-border)];
-}
-.faculty-recent-report > div {
-    @apply flex-1;
-    @apply [min-width:140px];
-}
-.faculty-sample-download {
-    @apply inline-flex items-center gap-1.5 text-xs;
-    @apply [color:#52637a];
-}
-.faculty-portal .faculty-sample-download:disabled {
-    @apply cursor-not-allowed;
-}
-.faculty-download-note {
-    @apply [padding:12px_0];
-    @apply text-[11px];
-}
-.faculty-columns,
-.faculty-column { @apply gap-3; }
-.faculty-course-grid { @apply gap-2 p-3; }
-.faculty-course { @apply min-h-[130px]; }
-.faculty-course-code { @apply py-2; }
-.faculty-course > div { @apply py-3; }
-.faculty-task { @apply gap-2 py-3; }
-.faculty-recent-report { @apply py-3; }
-.faculty-welcome { @apply px-4 py-3; }
-.faculty-deadlines li { @apply py-3; }
-.faculty-responsive .faculty-columns { @apply grid-cols-[minmax(0,1fr)]; }
-.faculty-responsive .faculty-main-column { @apply row-start-1; }
-.faculty-responsive .faculty-columns > aside:last-child {
-    @apply col-span-1 grid-cols-[minmax(0,1fr)];
-}
-.faculty-responsive .faculty-course-grid { @apply grid-cols-1; }
-.faculty-responsive .faculty-task { @apply grid-cols-1; }
-.faculty-responsive .faculty-task-action { @apply flex flex-wrap items-center justify-between; }
-@container (min-width: 30rem) {
-    .faculty-responsive .faculty-course-grid { @apply grid-cols-2; }
-}
-@container (min-width: 55rem) {
-    .faculty-responsive .faculty-columns { @apply grid-cols-[minmax(12rem,.8fr)_minmax(0,2fr)]; }
-    .faculty-responsive .faculty-main-column { @apply row-auto; }
-    .faculty-responsive .faculty-columns > aside:last-child { @apply col-span-full grid-cols-3; }
-}
-@container (min-width: 78rem) {
-    .faculty-responsive .faculty-columns { @apply grid-cols-[minmax(14rem,.85fr)_minmax(0,2.35fr)_minmax(16rem,1fr)]; }
-    .faculty-responsive .faculty-columns > aside:last-child { @apply col-span-1 grid-cols-1; }
-    .faculty-responsive .faculty-course-grid { @apply grid-cols-4; }
-}
-@container (min-width: 90rem) {
-    .faculty-responsive .faculty-task { @apply grid-cols-[minmax(0,1fr)_auto] items-center; }
-    .faculty-responsive .faculty-task-action { @apply grid justify-items-end; }
+@media (max-width: 700px) {
+    .faculty-summary-grid { @apply grid-cols-2 gap-2; }
+    .faculty-summary-card { @apply gap-2 px-3 py-3; }
+    .faculty-summary-icon { @apply size-8; }
 }
 
-/* Scroll inside long lists while keeping search above the list. */
-.faculty-record-scroll {
-    @apply max-h-[clamp(8rem,24dvh,18rem)] overflow-y-auto [scrollbar-gutter:stable] [overscroll-behavior-y:contain];
+/* Short laptop windows use tighter summaries while keeping all text visible. */
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-dashboard-view .faculty-deadlines li { @apply py-2; }
+    .faculty-dashboard-view .faculty-peer-summary { @apply gap-1 p-3; }
+    .faculty-dashboard-view .faculty-peer-summary strong { @apply text-2xl; }
+    .faculty-dashboard-view .faculty-secondary-action { @apply mt-0 py-1.5; }
+    .faculty-dashboard-view .faculty-card > h2 { @apply py-1.5; }
 }
-.faculty-responsive .faculty-course-grid {
-    @apply flex flex-nowrap overflow-x-auto overflow-y-hidden [scrollbar-gutter:stable] [overscroll-behavior-x:contain] snap-x snap-proximity;
+.faculty-dashboard-view .faculty-disclosure summary > .portal-icon,
+.faculty-dashboard-view .faculty-card-heading h2 > .portal-icon { @apply !text-blue-800; }
+
+/* Highlight section headings without changing card sizes or page spacing. */
+.faculty-dashboard-view .faculty-card-heading,
+.faculty-dashboard-view .faculty-card > h2,
+.faculty-dashboard-view .faculty-disclosure > summary,
+.faculty-dashboard-view .faculty-disclosure[open] > summary {
+    @apply bg-[#1e3a5f] text-white;
 }
-.faculty-responsive .faculty-course-grid > .faculty-course {
-    @apply min-w-[12rem] flex-1 basis-[12rem] shrink-0 snap-start;
+.faculty-dashboard-view .faculty-card-heading > span,
+.faculty-dashboard-view .faculty-disclosure-hint { @apply text-blue-100; }
+.faculty-dashboard-view .faculty-card-heading h2 > .portal-icon,
+.faculty-dashboard-view .faculty-card > h2 > .portal-icon,
+.faculty-dashboard-view .faculty-disclosure summary > .portal-icon { @apply !text-white; }
+.faculty-dashboard-view .faculty-card-heading h2 > .portal-icon,
+.faculty-dashboard-view .faculty-disclosure summary > .portal-icon:first-child { @apply bg-white/10; }
+.faculty-dashboard-view .faculty-disclosure > summary:hover { @apply bg-[#294c76]; }
+.faculty-dashboard-view .faculty-disclosure-count { @apply bg-white/10 text-blue-100; }
+
+/* Give expandable sections room around their labels and open content. */
+.faculty-dashboard-view .faculty-disclosure > summary { @apply gap-3 px-4 py-3; }
+.faculty-dashboard-view .faculty-disclosure-body { @apply gap-3 p-4; }
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-dashboard-view .faculty-disclosure > summary { @apply py-2.5; }
 }
+
+/* Distinct icon colors help identify sections against the navy headings. */
+.faculty-dashboard-view .faculty-priority-card .faculty-card-heading h2 > .portal-icon { @apply !text-amber-200; }
+.faculty-dashboard-view .faculty-dashboard-aside .faculty-card:first-child > h2 > .portal-icon { @apply !text-sky-200; }
+.faculty-dashboard-view .faculty-dashboard-aside .faculty-card:last-child > h2 > .portal-icon { @apply !text-violet-200; }
+.faculty-dashboard-view .faculty-disclosure:nth-child(1) summary > .portal-icon:first-child { @apply !text-sky-200; }
+.faculty-dashboard-view .faculty-disclosure:nth-child(2) summary > .portal-icon:first-child { @apply !text-teal-200; }
+.faculty-dashboard-view .faculty-disclosure:nth-child(3) summary > .portal-icon:first-child { @apply !text-amber-200; }
+
+/* Mask icons use background color, so set their visible fill directly. */
+.faculty-dashboard-view .faculty-card-heading h2 > .portal-icon,
+.faculty-dashboard-view .faculty-card > h2 > .portal-icon,
+.faculty-dashboard-view .faculty-disclosure summary > .portal-icon:first-child {
+    @apply !size-5 !shrink-0 !rounded-none !p-0 !opacity-100;
+}
+.faculty-dashboard-view .faculty-priority-card .faculty-card-heading h2 > .portal-icon { @apply !bg-amber-300; }
+.faculty-dashboard-view .faculty-dashboard-aside .faculty-card:first-child > h2 > .portal-icon { @apply !bg-sky-300; }
+.faculty-dashboard-view .faculty-dashboard-aside .faculty-card:last-child > h2 > .portal-icon { @apply !bg-violet-300; }
+.faculty-dashboard-view .faculty-disclosure:nth-child(1) summary > .portal-icon:first-child { @apply !bg-sky-300; }
+.faculty-dashboard-view .faculty-disclosure:nth-child(2) summary > .portal-icon:first-child { @apply !bg-teal-300; }
+.faculty-dashboard-view .faculty-disclosure:nth-child(3) summary > .portal-icon:first-child { @apply !bg-amber-300; }
+
+/* Colored edges and labels show deadline urgency without relying on color alone. */
+.faculty-dashboard-view .faculty-deadlines { @apply grid gap-2 py-2; }
+.faculty-dashboard-view .faculty-deadlines li { @apply gap-2 rounded-md border-0 border-l-4 bg-white px-2 py-2 shadow-sm; }
+.faculty-dashboard-view .faculty-deadlines li > div { @apply flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2 gap-y-0.5; }
+.faculty-deadline-label { @apply text-[10px] font-semibold; }
+.faculty-dashboard-view .faculty-deadlines .faculty-deadline-overdue,
+.faculty-dashboard-view .faculty-deadlines .faculty-deadline-urgent { @apply border-l-red-500; }
+.faculty-dashboard-view .faculty-deadline-overdue .faculty-deadline-label,
+.faculty-dashboard-view .faculty-deadline-urgent .faculty-deadline-label { @apply text-red-700; }
+.faculty-dashboard-view .faculty-deadlines .faculty-deadline-soon { @apply border-l-amber-500; }
+.faculty-dashboard-view .faculty-deadline-soon .faculty-deadline-label { @apply text-amber-800; }
+.faculty-dashboard-view .faculty-deadlines .faculty-deadline-later { @apply border-l-blue-500; }
+.faculty-dashboard-view .faculty-deadline-later .faculty-deadline-label { @apply text-blue-800; }
+
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-dashboard-view .faculty-deadlines { @apply gap-1 py-1; }
+    .faculty-dashboard-view .faculty-deadlines li { @apply py-1; }
+    .faculty-dashboard-view .faculty-deadlines time { @apply py-0.5; }
+}
+
+/* The circular indicator replaces the separate horizontal progress row. */
+.faculty-progress-ring { @apply relative size-12 shrink-0 text-teal-800; }
+.faculty-progress-ring svg { @apply block size-full -rotate-90; }
+.faculty-progress-ring circle { fill: none; stroke-width: 4; }
+.faculty-ring-track { stroke: #ccfbf1; }
+.faculty-ring-value { stroke: #0f766e; stroke-linecap: round; }
+.faculty-progress-ring > span { @apply absolute inset-0 grid place-items-center text-[11px] font-bold tabular-nums; }
+
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-calendar-panel { @apply h-[166px]; }
+    .faculty-calendar { @apply py-1; }
+    .faculty-calendar-month { @apply pb-0 text-xs; }
+    .faculty-calendar-month button { @apply size-5; }
+    .faculty-calendar th { @apply h-4; }
+    .faculty-calendar td button { @apply size-[19px] text-[10px]; }
+    .faculty-calendar-legend { @apply pt-0 text-[9px]; }
+    .faculty-calendar-footer [role="tab"] { @apply py-1.5; }
+    .faculty-dashboard-view .faculty-peer-summary { @apply grid-cols-[auto_1fr] items-center gap-x-2; }
+    .faculty-dashboard-view .faculty-peer-summary > span { @apply text-right; }
+    .faculty-dashboard-view .faculty-peer-summary > button { @apply col-span-full; }
+}
+/* Use available desktop height for useful panels rather than an empty footer gap. */
+@media (min-width: 701px) {
+    .faculty-dashboard-view .faculty-content { @apply flex flex-1 flex-col; }
+    .faculty-dashboard-view .faculty-dashboard-content { @apply flex flex-1 flex-col; }
+    .faculty-dashboard-view .faculty-dashboard-grid { @apply flex-1 items-stretch; }
+    .faculty-dashboard-view .faculty-dashboard-main { @apply flex flex-col; }
+    .faculty-dashboard-view .faculty-priority-card { @apply flex flex-1 flex-col; }
+    .faculty-dashboard-view .faculty-task-list { @apply grid flex-1 auto-rows-fr; }
+    .faculty-dashboard-view .faculty-dashboard-aside { @apply grid-rows-[1fr_auto]; }
+    .faculty-calendar-panel { @apply flex-1; }
+}
+
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-dashboard-view .faculty-peer-summary { @apply p-2; }
+    .faculty-calendar-footer [role="tab"] { @apply py-1; }
+}
+
+/* A long deadline list scrolls inside the calendar card. */
+.faculty-calendar-panel { @apply max-h-[220px]; }
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-calendar-panel { @apply h-[152px] max-h-[152px] flex-none; }
+    .faculty-calendar td button { @apply size-[17px]; }
+    .faculty-calendar th { @apply h-3; }
+}
+
+/* Section buttons stay in one row; only the shared panel changes. */
+.faculty-shared-sections { @apply grid min-w-0 gap-2; }
+.faculty-section-headers { @apply grid grid-cols-3 gap-2; }
+.faculty-section-headers button { @apply flex min-w-0 items-center gap-2 rounded-lg bg-[#1e3a5f] px-3 py-3 text-left text-sm font-semibold text-white shadow-sm; }
+.faculty-section-headers button:hover,
+.faculty-section-headers button[aria-expanded="true"] { @apply bg-[#294c76]; }
+.faculty-section-headers button > span:not(.portal-icon) { @apply min-w-0; }
+.faculty-section-headers .faculty-disclosure-chevron { @apply ml-auto !bg-white; }
+.faculty-section-headers [aria-expanded="true"] .faculty-disclosure-chevron { @apply rotate-180; }
+.faculty-section-headers button:nth-child(1) > .portal-icon:first-child { @apply !bg-sky-300; }
+.faculty-section-headers button:nth-child(2) > .portal-icon:first-child { @apply !bg-teal-300; }
+.faculty-section-headers button:nth-child(3) > .portal-icon:first-child { @apply !bg-amber-300; }
+.faculty-shared-panel { @apply max-h-[220px] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-sm [overscroll-behavior-y:contain]; }
+.faculty-shared-panel .faculty-record-scroll { @apply max-h-none overflow-visible; }
+.faculty-shared-panel .faculty-list-search { @apply sticky top-0 z-10; }
+@media (min-width: 701px) {
+    .faculty-dashboard-main:has(.faculty-shared-panel) .faculty-task-list { @apply max-h-40 flex-none auto-rows-auto overflow-y-auto; }
+}
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-section-headers button { @apply py-2.5 text-xs; }
+    .faculty-shared-panel { @apply max-h-[140px]; }
+    .faculty-dashboard-main:has(.faculty-shared-panel) .faculty-task-list { @apply max-h-20; }
+}
+@media (max-width: 700px) {
+    .faculty-section-headers button { @apply flex-wrap justify-center gap-1 px-2 text-center text-[11px]; }
+    .faculty-section-headers .faculty-disclosure-chevron { @apply hidden; }
+}
+
+/* My Assessments shares the dashboard palette; report and roster views stay separate. */
+.faculty-assignment-list { @apply flex min-h-0 min-w-0 flex-col gap-3; }
+.faculty-assignment-list .faculty-summary-card h3 { @apply mt-1 text-xs font-medium text-slate-600; }
+.faculty-assignment-panel { @apply flex min-h-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm; }
+.faculty-assignment-heading { @apply flex shrink-0 items-center justify-between gap-3 bg-[#1e3a5f] px-4 py-2.5 text-white; }
+.faculty-assignment-heading h3 { @apply flex items-center gap-2 text-sm font-semibold; }
+.faculty-assignment-heading .portal-icon { @apply !bg-sky-300; }
+.faculty-assignment-heading > span { @apply text-xs text-blue-100; }
+.faculty-assignment-tools { @apply flex shrink-0 flex-wrap items-center justify-between gap-2 px-3 py-2; }
+.faculty-assignment-tools label { @apply w-full max-w-lg; }
+.faculty-assignment-tools > p { @apply text-xs text-slate-500; }
+.faculty-assignment-records { @apply grid min-h-0 grid-cols-1 content-start gap-3 overflow-y-auto p-3 pt-1 sm:grid-cols-2 min-[1400px]:grid-cols-3 [scrollbar-gutter:stable] [overscroll-behavior-y:contain]; }
+.faculty-assignment-card { @apply flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm; }
+.faculty-assignment-card:hover { @apply border-blue-300 shadow-md; }
+.faculty-assignment-card-top { @apply flex flex-wrap items-center justify-between gap-2 bg-blue-50 px-3 py-2; }
+.faculty-assignment-card-top > span:first-child { @apply flex items-center gap-2 text-xs font-bold text-blue-900; }
+.faculty-assignment-card-top .portal-icon { @apply !bg-blue-700; }
+.faculty-assignment-status { @apply rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize; }
+.faculty-assignment-status-complete { @apply bg-teal-100 text-teal-900; }
+.faculty-assignment-status-ready { @apply bg-blue-100 text-blue-900; }
+.faculty-assignment-status-draft { @apply bg-amber-100 text-amber-900; }
+.faculty-assignment-status-revision { @apply bg-violet-100 text-violet-900; }
+.faculty-assignment-status-waiting { @apply bg-slate-200 text-slate-700; }
+.faculty-assignment-card-content { @apply flex flex-1 flex-col gap-1 p-3; }
+.faculty-assignment-card h4 { @apply text-sm font-semibold leading-snug text-slate-900; }
+.faculty-assignment-card-content > p { @apply text-xs text-slate-500; }
+.faculty-assignment-card-footer { @apply mt-auto flex flex-wrap items-center justify-between gap-2 pt-2; }
+.faculty-assignment-card-footer > p { @apply flex items-center gap-1.5 text-xs font-medium; }
+.faculty-assignment-card-footer > p .portal-icon { @apply !bg-blue-600; }
+.faculty-assignment-card-footer button { @apply inline-flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800; }
+@media (min-width: 701px) {
+    .faculty-portal:has(.faculty-assignment-list) { @apply h-dvh; }
+    .faculty-portal:has(.faculty-assignment-list) > .faculty-content { @apply flex min-h-0 flex-1 flex-col; }
+    .faculty-portal:has(.faculty-assignment-list) .faculty-detail-page { @apply flex min-h-0 flex-1 flex-col; }
+    .faculty-portal:has(.faculty-assignment-list) .faculty-detail-page > div { @apply flex min-h-0 flex-1 flex-col; }
+    .faculty-assignment-list,
+    .faculty-assignment-panel,
+    .faculty-assignment-records { @apply flex-1; }
+    .faculty-portal:has(.faculty-assignment-list) .faculty-toolbar { @apply shrink-0; }
+    .faculty-portal:has(.faculty-assignment-list) > .faculty-header,
+    .faculty-portal:has(.faculty-assignment-list) > .campus-banner,
+    .faculty-portal:has(.faculty-assignment-list) > .faculty-footer { @apply shrink-0; }
+}
+@media (max-width: 700px) {
+    .faculty-assignment-records { @apply max-h-[50dvh]; }
+}
+
+/* Keep assessment rows readable instead of shrinking cards to fit every record. */
+.faculty-assignment-records { @apply auto-rows-[minmax(132px,auto)]; }
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-portal:has(.faculty-assignment-list) .faculty-detail-page { @apply p-3; }
+    .faculty-portal:has(.faculty-assignment-list) .faculty-page-title { @apply mb-2 text-xl; }
+    .faculty-portal:has(.faculty-assignment-list) .faculty-toolbar { @apply py-1; }
+    .faculty-portal:has(.faculty-assignment-list) .faculty-detail-page > div > p { @apply py-1; }
+    .faculty-assignment-list { @apply gap-2; }
+    .faculty-assignment-tools { @apply py-1; }
+    .faculty-assignment-tools .faculty-list-search { @apply py-1.5; }
+}
+
+/* Task rows fill the work panel; calendar cards stop at their actual content. */
+@media (min-width: 701px) {
+    .faculty-dashboard-view { @apply h-dvh; }
+    .faculty-dashboard-view > .faculty-header,
+    .faculty-dashboard-view > .faculty-dashboard-heading,
+    .faculty-dashboard-view > .faculty-footer { @apply shrink-0; }
+    .faculty-dashboard-view .faculty-content,
+    .faculty-dashboard-view .faculty-dashboard-content,
+    .faculty-dashboard-view .faculty-dashboard-grid,
+    .faculty-dashboard-view .faculty-dashboard-main,
+    .faculty-dashboard-view .faculty-priority-card { @apply min-h-0; }
+    .faculty-dashboard-view .faculty-toolbar,
+    .faculty-dashboard-view .faculty-summary-grid,
+    .faculty-dashboard-view .faculty-card-heading,
+    .faculty-dashboard-view .faculty-panel-footer,
+    .faculty-dashboard-view .faculty-shared-sections { @apply shrink-0; }
+    .faculty-dashboard-view .faculty-dashboard-main .faculty-priority-card .faculty-task-list {
+        @apply block min-h-0 max-h-none flex-1 overflow-y-auto [scrollbar-gutter:stable] [overscroll-behavior-y:contain];
+    }
+    .faculty-dashboard-view .faculty-dashboard-aside { @apply content-start grid-rows-[auto_auto]; }
+    .faculty-calendar-card { @apply self-start; }
+    .faculty-calendar-panel { @apply h-[220px] flex-none; }
+}
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-calendar-panel { @apply h-[152px]; }
+}
+@media (max-width: 700px) {
+    .faculty-dashboard-view .faculty-task-list { @apply block max-h-72 overflow-y-auto; }
+}
+
+/* Report review uses the same section colors while keeping imported results read-only. */
+.faculty-report-review { @apply flex min-h-0 min-w-0 flex-col; }
+.faculty-report-metadata { @apply rounded-xl border-blue-200 bg-blue-50 shadow-sm; }
+.faculty-report-metadata h3 { @apply text-base text-blue-950; }
+.faculty-report-metadata > div:first-child p { @apply mt-1 text-xs text-slate-600; }
+.faculty-report-metadata > div:last-child > span:first-child { @apply border-amber-200 bg-amber-50 text-amber-900 capitalize; }
+.faculty-report-guidance { @apply border-l-[3px] border-blue-400 bg-blue-50/50 text-xs text-slate-600; }
+.faculty-report-card { @apply flex min-h-0 flex-col rounded-xl border-slate-200 shadow-sm; }
+.faculty-report-heading { @apply shrink-0 border-0 bg-[#1e3a5f] py-2 text-sm text-white; }
+.faculty-report-heading .portal-icon { @apply !size-5; }
+#report-pi-heading .portal-icon { @apply !bg-sky-300; }
+#report-rubric-heading .portal-icon { @apply !bg-teal-300; }
+#report-explanation-heading .portal-icon { @apply !bg-violet-300; }
+#report-evidence-heading .portal-icon { @apply !bg-amber-300; }
+.faculty-report-card-body { @apply min-h-0 max-h-none flex-1 overflow-y-auto p-3; }
+.faculty-report-card-body > p:first-child { @apply rounded-lg bg-blue-50 px-2 py-1.5; }
+.faculty-report-card progress { @apply overflow-hidden rounded-full; appearance: none; }
+.faculty-report-card progress::-webkit-progress-bar { background: #e2e8f0; border-radius: 999px; }
+.faculty-report-card progress::-webkit-progress-value { background: #2563eb; border-radius: 999px; }
+.faculty-report-card progress::-moz-progress-bar { background: #2563eb; border-radius: 999px; }
+.faculty-report-card [aria-label="PI performance distribution"] > div:nth-child(1) progress::-webkit-progress-value { background: #0f766e; }
+.faculty-report-card [aria-label="PI performance distribution"] > div:nth-child(3) progress::-webkit-progress-value { background: #a16207; }
+.faculty-report-card [aria-label="PI performance distribution"] > div:nth-child(4) progress::-webkit-progress-value { background: #be123c; }
+.faculty-report-card [aria-label="PI performance distribution"] > div:nth-child(1) progress::-moz-progress-bar { background: #0f766e; }
+.faculty-report-card [aria-label="PI performance distribution"] > div:nth-child(3) progress::-moz-progress-bar { background: #a16207; }
+.faculty-report-card [aria-label="PI performance distribution"] > div:nth-child(4) progress::-moz-progress-bar { background: #be123c; }
+.faculty-report-card [aria-label="Student evidence examples"] { @apply min-h-0 max-h-none flex-1 overflow-y-auto px-3; }
+.faculty-report-card [aria-label="Student evidence examples"] article h4 .portal-icon { @apply !bg-amber-600; }
+.faculty-report-card [aria-label="Student evidence examples"] article { @apply py-2; }
+.faculty-report-card button:not(:disabled) { @apply border-blue-200 bg-blue-50 text-blue-900 hover:bg-blue-100; }
+.faculty-report-card textarea { @apply bg-slate-50 focus:bg-white; }
+.faculty-report-actions { @apply shrink-0 rounded-xl border-blue-200 bg-blue-50 shadow-sm; }
+.faculty-report-actions > div > div:first-child { @apply basis-full; }
+.faculty-report-actions > div > div:last-child { @apply w-full; }
+.faculty-report-actions button { @apply px-2.5 py-1.5 text-xs; }
+.faculty-report-actions button:not(:disabled) { @apply border-blue-800 bg-blue-800 text-white hover:bg-blue-900; }
+@media (min-width: 701px) {
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) { @apply h-dvh; }
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) > .faculty-header,
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) > .campus-banner,
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) > .faculty-footer { @apply shrink-0; }
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) > .faculty-content { @apply flex min-h-0 flex-1 flex-col; }
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) .faculty-toolbar { @apply shrink-0 py-1; }
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) .faculty-detail-page { @apply flex min-h-0 flex-1 flex-col p-3; }
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) .faculty-page-title { @apply mb-2 shrink-0 text-xl; }
+    .faculty-workflow:has(.faculty-report-host:not([hidden]) .faculty-report-review),
+    .faculty-report-host:not([hidden]):has(.faculty-report-review),
+    .faculty-report-review { @apply flex min-h-0 flex-1 flex-col; }
+    .faculty-workflow:has(.faculty-report-host:not([hidden]) .faculty-report-review) > p,
+    .faculty-workflow:has(.faculty-report-host:not([hidden]) .faculty-report-review) > button { @apply shrink-0 self-start py-1 text-xs; }
+    .faculty-report-review > * { @apply mt-0; }
+    .faculty-report-review { @apply gap-2; }
+    .faculty-report-metadata,
+    .faculty-report-guidance { @apply shrink-0 px-3 py-2; }
+    .faculty-report-region { @apply min-h-0 flex-1 overflow-auto; }
+    .faculty-report-grid { @apply h-full min-h-[260px] grid-rows-2 gap-2; }
+    .faculty-report-actions { @apply p-2; }
+    .faculty-report-actions > div { @apply gap-1; }
+    .faculty-report-actions p { @apply text-[10px]; }
+    .faculty-report-actions progress { @apply hidden; }
+}
+@media (max-width: 700px) {
+    .faculty-report-grid { @apply grid-cols-1; }
+    .faculty-report-card-body,
+    .faculty-report-card [aria-label="Student evidence examples"] { @apply max-h-64; }
+}
+
+/* Keep the back link and demo notice on one line above the report. */
+@media (min-width: 701px) {
+    .faculty-workflow:has(.faculty-report-host:not([hidden]) .faculty-report-review) { @apply grid grid-cols-[auto_1fr] grid-rows-[auto_minmax(0,1fr)] gap-2; }
+    .faculty-workflow:has(.faculty-report-host:not([hidden]) .faculty-report-review) > p { @apply col-start-2 row-start-1 m-0; }
+    .faculty-workflow:has(.faculty-report-host:not([hidden]) .faculty-report-review) > button { @apply col-start-1 row-start-1 m-0; }
+    .faculty-workflow:has(.faculty-report-host:not([hidden]) .faculty-report-review) > .faculty-report-host { @apply col-span-full row-start-2 m-0; }
+    .faculty-report-actions > div > div:first-child { @apply basis-1/4; }
+    .faculty-report-actions > div > div:last-child { @apply w-auto flex-1; }
+}
+@media (min-width: 701px) and (max-height: 820px) {
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) .faculty-header { @apply py-2; }
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) .campus-banner { @apply !min-h-[72px]; }
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) .campus-banner-content { @apply !py-1.5; }
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) .campus-banner h1 { @apply !text-[22px] !my-0.5; }
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) .faculty-footer { @apply py-2; }
+    .faculty-report-metadata { @apply py-1.5; }
+    .faculty-report-metadata h3 { @apply text-sm; }
+    .faculty-report-guidance { @apply py-1 text-[11px]; }
+    .faculty-report-review { @apply gap-1.5; }
+    .faculty-report-actions button { @apply px-2 py-1 text-[11px]; }
+    .faculty-report-actions > p { @apply mt-1; }
+}
+
+/* Report cards grow with their content instead of hiding information in nested scroll areas. */
+.faculty-report-region { @apply overflow-visible; }
+.faculty-report-grid { @apply h-auto min-h-0 grid-rows-none; }
+.faculty-report-card { @apply overflow-visible; }
+.faculty-report-card-body,
+.faculty-report-card [aria-label="Student evidence examples"] { @apply max-h-none overflow-visible; }
+.faculty-report-card-body { @apply space-y-2; }
+.faculty-report-card-body > p:first-child { @apply px-2 py-1; }
+.faculty-report-card [aria-label="PI performance distribution"] { @apply space-y-1.5; }
+.faculty-report-card [aria-label="PI performance distribution"] > div { @apply text-xs; }
+.faculty-report-card [aria-label="Student evidence examples"] article { @apply py-1.5; }
+.faculty-report-card [aria-label="Student evidence examples"] article > p,
+.faculty-report-card [aria-label="Student evidence examples"] > p { @apply text-[11px]; }
+.faculty-report-card [aria-label="Student evidence examples"] h4 { @apply text-xs; }
+@media (min-width: 701px) {
+    .faculty-portal:has(.faculty-report-host:not([hidden]) .faculty-report-review) { @apply h-auto; }
+    .faculty-workflow:has(.faculty-report-host:not([hidden]) .faculty-report-review) { @apply grid-rows-[auto_auto]; }
+    .faculty-report-host:not([hidden]):has(.faculty-report-review),
+    .faculty-report-review,
+    .faculty-report-region { @apply flex-none; }
+    .faculty-report-grid { @apply h-auto min-h-0 grid-rows-none; }
+    .faculty-report-actions > div > div:first-child { @apply basis-full; }
+    .faculty-report-actions > div > div:last-child { @apply w-full flex-auto; }
+}
+
+/* Retain report state without displaying or styling it while the list is open. */
+.faculty-report-host[hidden] { display: none; }
+.faculty-workflow > .faculty-back-assessments,
+.faculty-workflow:has(.faculty-report-host:not([hidden]) .faculty-report-review) > .faculty-back-assessments {
+    @apply inline-flex items-center gap-2 rounded-lg border border-[#1e3a5f] bg-[#1e3a5f] px-4 py-2 text-sm font-semibold text-white shadow-sm;
+}
+.faculty-workflow > .faculty-back-assessments:hover { @apply bg-[#294c76]; }
+.faculty-back-assessments .faculty-back-arrow { @apply rotate-90 !bg-white; }
+
+/* A hidden retained report must not add bottom spacing to the assessment list. */
+.faculty-workflow > .faculty-assignment-list { margin-bottom: 0; }
+
+/* Faculty navigation always shares the available width instead of scrolling. */
+.faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] {
+    @apply grid w-full min-w-0 flex-1 grid-cols-6 gap-1 overflow-visible;
+}
+.faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] button {
+    @apply flex min-w-0 shrink items-center justify-center gap-1.5 whitespace-normal px-2 py-2 text-center text-[clamp(11px,1vw,14px)] leading-tight;
+}
+.faculty-nav-short { @apply hidden; }
+@media (max-width: 850px) {
+    .faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] .portal-icon { @apply hidden; }
+}
+@media (max-width: 480px) {
+    .faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] { @apply gap-0.5; }
+    .faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] button { @apply px-1 text-[10px]; }
+    .faculty-nav-full { @apply hidden; }
+    .faculty-nav-short { @apply block; }
+}
+
+/* Give navigation options breathing room while preserving the single row. */
+.faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] { @apply gap-2; }
+.faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] button { @apply px-3 py-3; }
+@media (max-width: 700px) {
+    .faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] { @apply gap-1; }
+    .faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] button { @apply px-1.5 py-2.5; }
+}
+@media (max-width: 480px) {
+    .faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] { @apply gap-0.5; }
+    .faculty-responsive .faculty-toolbar nav[aria-label="Faculty navigation"] button { @apply px-1 py-2.5; }
+}
+
+/* Roster styling uses the Faculty palette without changing matching or confirmation rules. */
+.faculty-roster-filters { @apply rounded-xl border-blue-200 bg-blue-50/50 shadow-sm; }
+.faculty-roster-filters select { @apply min-w-0 rounded-lg border-blue-200 px-3 py-2; }
+.faculty-roster-filters button { @apply rounded-lg border-blue-200 bg-white px-3 py-2 text-xs font-semibold text-blue-900; }
+.faculty-roster-filters .faculty-roster-change { @apply inline-flex items-center gap-2 border-[#1e3a5f] bg-[#1e3a5f] text-white; }
+.faculty-roster-filters .faculty-roster-change .portal-icon { @apply !bg-sky-300; }
+.faculty-roster-filters > span { @apply ml-auto text-[10px]; }
+.faculty-roster-metadata { @apply rounded-xl border border-blue-200 bg-blue-50 shadow-sm; }
+.faculty-roster-metadata h3 { @apply text-sm font-bold text-blue-950; }
+.faculty-roster-metadata p { @apply mt-0.5 text-xs text-slate-600; }
+.faculty-roster-review .faculty-summary-card h4 { @apply mt-1 text-xs font-medium text-slate-600; }
+.faculty-roster-panel { @apply overflow-hidden rounded-xl border-slate-200 bg-white p-0 shadow-sm; }
+.faculty-roster-panel .faculty-roster-heading { @apply m-0 flex items-center gap-2 bg-[#1e3a5f] px-4 py-2.5 text-sm text-white; }
+.faculty-roster-heading .portal-icon { @apply !bg-sky-300; }
+.faculty-roster-panel > :not(h3) { @apply mx-3; }
+.faculty-roster-panel > p { @apply text-xs text-slate-600; }
+.faculty-roster-panel > label { @apply text-xs; }
+.faculty-roster-panel > label input[type="search"] { @apply rounded-lg border-blue-200 bg-white px-3 py-2; }
+.faculty-roster-table { @apply rounded-lg border border-slate-200; }
+.faculty-roster-table table { @apply min-w-[36rem]; }
+.faculty-roster-table th { @apply bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-950; }
+.faculty-roster-table td { @apply px-3 py-2 text-xs; }
+.faculty-roster-table tbody tr:nth-child(even) { @apply bg-slate-50; }
+.faculty-roster-table tbody tr:hover { @apply bg-blue-50; }
+.faculty-roster-badge { @apply inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold; }
+.faculty-roster-good { @apply bg-teal-100 text-teal-900; }
+.faculty-roster-warning { @apply bg-amber-100 text-amber-900; }
+.faculty-roster-panel > button { @apply mb-3 rounded-lg border-slate-200 bg-slate-50 px-3 py-1.5 text-xs; }
+.faculty-roster-panel input[type="checkbox"] { @apply size-4 accent-blue-800; }
+.faculty-roster-actions { @apply rounded-xl border border-blue-200 bg-blue-50 p-3 shadow-sm; }
+.faculty-roster-actions button { @apply rounded-lg px-3 py-2 text-xs; }
+.faculty-roster-actions button:not(:disabled) { @apply border-blue-800 bg-blue-800 font-semibold text-white hover:bg-blue-900; }
+.faculty-roster-actions p { @apply text-xs; }
+.faculty-roster-chooser { @apply overflow-hidden rounded-xl border-slate-200 bg-white shadow-sm; }
+.faculty-roster-chooser > div:first-child { @apply -mx-3 -mt-3 bg-[#1e3a5f] px-4 py-3 text-white; }
+.faculty-roster-chooser > div:first-child > span { @apply text-blue-100; }
+.faculty-roster-chooser li { @apply rounded-xl bg-white shadow-sm; }
+.faculty-roster-chooser li > button { @apply border-blue-800 bg-blue-800 text-white; }
+@media (max-width: 700px) {
+    .faculty-roster-filters > label { @apply min-w-0 flex-1; }
+    .faculty-roster-filters select { @apply w-full; }
+    .faculty-roster-filters > span { @apply ml-0 w-full; }
+}
+
+/* Place group confirmation beside the table on desktop, keeping long rosters contained. */
+@media (min-width: 901px) {
+    .faculty-roster-panel { @apply grid min-h-0 grid-cols-[minmax(0,1fr)_15rem] grid-rows-[auto_auto_minmax(0,1fr)_auto_auto_auto] gap-x-3 gap-y-1 pb-2; }
+    .faculty-roster-panel > * { @apply !mt-0 !mb-0; }
+    .faculty-roster-panel > h3 { @apply col-span-full row-start-1; }
+    .faculty-roster-panel > .faculty-roster-source { @apply col-start-2 row-start-2 self-start text-[10px]; }
+    .faculty-roster-panel > label:has(input[type="search"]) { @apply col-start-1 row-start-2 max-w-none; }
+    .faculty-roster-panel > .faculty-roster-table { @apply col-start-1 row-start-3 row-end-6 min-h-0 max-h-none; }
+    .faculty-roster-panel > p[role="status"] { @apply col-start-1 row-start-6 text-[10px]; }
+    .faculty-roster-panel > p:not([role]):not(.faculty-roster-source) { @apply col-start-2 row-start-3 self-start text-[10px]; }
+    .faculty-roster-panel > label:has(input[type="checkbox"]) { @apply col-start-2 row-start-4 self-start text-[11px]; }
+    .faculty-roster-panel > button { @apply col-start-2 row-start-5 self-start text-[10px]; }
+    .faculty-portal:has(.faculty-roster-review):not(:has(.faculty-roster-chooser)) { @apply h-dvh; }
+    .faculty-portal:has(.faculty-roster-review) > .faculty-header,
+    .faculty-portal:has(.faculty-roster-review) > .campus-banner,
+    .faculty-portal:has(.faculty-roster-review) > .faculty-footer { @apply shrink-0; }
+    .faculty-portal:has(.faculty-roster-review) .faculty-content,
+    .faculty-portal:has(.faculty-roster-review) .faculty-detail-page,
+    .faculty-roster-workflow:not(:has(.faculty-roster-chooser)),
+    .faculty-report-host:not([hidden]):has(.faculty-roster-review) { @apply flex min-h-0 flex-1 flex-col; }
+    .faculty-roster-review { @apply grid min-h-0 flex-1 grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-2; }
+    .faculty-roster-review > * { @apply !mt-0 !mb-0; }
+    .faculty-roster-workflow > p,
+    .faculty-roster-filters { @apply shrink-0; }
+    .faculty-roster-workflow > .faculty-report-host { @apply !mb-0; }
+    .faculty-roster-workflow > p { @apply py-1; }
+    .faculty-roster-filters { @apply gap-2 p-2; }
+    .faculty-roster-filters label { @apply flex items-center gap-2 text-xs; }
+    .faculty-roster-filters select { @apply py-1.5 text-xs; }
+    .faculty-roster-filters > span { @apply hidden; }
+    .faculty-roster-metadata { @apply px-3 py-2; }
+    .faculty-portal:has(.faculty-roster-review) .faculty-detail-page { @apply p-3; }
+    .faculty-portal:has(.faculty-roster-review) .faculty-page-title { @apply mb-2 text-xl; }
+    .faculty-portal:has(.faculty-roster-review) .faculty-toolbar { @apply py-1; }
+    .faculty-roster-actions { @apply gap-2 p-2; }
+    .faculty-roster-actions button { @apply py-1.5; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+    .faculty-portal:has(.faculty-roster-review) .campus-banner { @apply !min-h-[80px]; }
+    .faculty-portal:has(.faculty-roster-review) .campus-banner-content { @apply !py-1.5; }
+    .faculty-portal:has(.faculty-roster-review) .faculty-footer { @apply py-2; }
+    .faculty-roster-review .faculty-summary-card { @apply py-1.5; }
+    .faculty-roster-table td { @apply py-1.5; }
+}
+
+/* Never squeeze the roster table or confirmation controls out of view. */
+@media (min-width: 901px) {
+    .faculty-portal:has(.faculty-roster-review):not(:has(.faculty-roster-chooser)) { @apply h-auto; }
+    .faculty-roster-review { @apply grid-rows-[auto_auto_minmax(280px,1fr)_auto]; }
+    .faculty-roster-panel { @apply min-h-[280px]; }
+}
+
+@media (min-width: 901px) {
+    .faculty-roster-review { @apply grid-rows-[auto_auto_280px_auto] flex-none; }
+    .faculty-roster-panel { @apply h-[280px] max-h-[280px]; }
+}
+
+/* Peer review lists and feedback use the same Faculty cards and section colors. */
+.faculty-peer-browser { @apply flex min-h-0 flex-col; }
+.faculty-peer-browser > p:first-child { @apply rounded-lg bg-blue-50 py-2 text-xs text-blue-950; }
+.faculty-peer-browser [aria-label="Peer review categories"] { @apply gap-2; }
+.faculty-peer-browser [aria-label="Peer review categories"] button { @apply rounded-lg px-4 py-2 text-xs font-semibold; }
+.faculty-peer-browser [aria-label="Peer review categories"] button[aria-pressed="true"] { @apply border-[#1e3a5f] bg-[#1e3a5f] text-white shadow-sm; }
+.faculty-peer-browser .faculty-summary-card h3 { @apply mt-1 text-xs font-medium text-slate-600; }
+.faculty-peer-browser .faculty-record-tools { @apply rounded-xl border border-blue-100 bg-blue-50/40 p-3; }
+.faculty-peer-browser .faculty-record-tools label,
+.faculty-peer-browser .faculty-record-tools > p { @apply text-xs; }
+.faculty-peer-browser .faculty-record-tools input { @apply rounded-lg border-blue-200 bg-white; }
+.faculty-peer-browser .faculty-record-layout { @apply grid-cols-[minmax(0,1.25fr)_minmax(20rem,1fr)] items-stretch; }
+.faculty-peer-browser [aria-label="Peer review records"] { @apply max-h-[55dvh] rounded-xl border border-slate-200 bg-white pr-0 shadow-sm; }
+.faculty-peer-list-heading { @apply sticky top-0 z-10 flex items-center gap-2 bg-[#1e3a5f] px-4 py-3 text-sm font-semibold text-white; }
+.faculty-peer-list-heading .portal-icon { @apply !bg-sky-300; }
+.faculty-peer-list-heading span { @apply ml-auto text-xs font-normal text-blue-100; }
+.faculty-peer-browser [aria-label="Peer review records"] > ul { @apply gap-3 p-3; }
+.faculty-peer-browser [aria-label="Peer review records"] li { @apply gap-1.5 rounded-xl bg-white shadow-sm; }
+.faculty-peer-browser [aria-label="Peer review records"] li:has(button[aria-pressed="true"]) { @apply border-blue-500 bg-blue-50 ring-1 ring-blue-200; }
+.faculty-peer-status { @apply mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize; }
+.faculty-peer-complete { @apply bg-teal-100 text-teal-900; }
+.faculty-peer-pending { @apply bg-amber-100 text-amber-900; }
+.faculty-peer-browser [aria-label="Peer review records"] li > p.font-semibold { @apply text-sm text-slate-900; }
+.faculty-peer-browser [aria-label="Peer review records"] li > p:not(.font-semibold) { @apply text-xs; }
+.faculty-peer-browser [aria-label="Peer review records"] button { @apply mt-2 rounded-lg border-blue-800 bg-blue-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-900; }
+.faculty-peer-browser [aria-label="Selected record details"] { @apply rounded-xl shadow-sm; }
+.faculty-peer-browser [aria-label="Selected record details"] > h3 { @apply flex items-center gap-2 bg-[#1e3a5f] py-3 text-sm text-white; }
+.faculty-peer-browser [aria-label="Selected record details"] > h3 .portal-icon { @apply !bg-violet-300; }
+.faculty-peer-browser [aria-label="Selected record details"] > div { @apply max-h-[55dvh] p-3; }
+.faculty-peer-browser [aria-label="Selected record details"] > div > h4 { @apply text-sm; }
+.faculty-peer-browser [aria-label="Selected record details"] > div > p { @apply text-xs; }
+.faculty-peer-browser [aria-label="Peer review documents"] { @apply rounded-lg border-blue-100 bg-blue-50/50; }
+.faculty-peer-browser [aria-label="Peer review documents"] h4 { @apply text-sm text-blue-950; }
+.faculty-peer-browser textarea { @apply rounded-lg border-blue-200 bg-white focus:outline-blue-600; }
+.faculty-peer-browser [aria-label="Selected record details"] button:not(:disabled) { @apply rounded-lg border-blue-800 bg-blue-800 text-xs font-semibold text-white hover:bg-blue-900; }
+@media (max-width: 900px) {
+    .faculty-peer-browser .faculty-record-layout { @apply grid-cols-1; }
+    .faculty-peer-browser [aria-label="Peer review records"],
+    .faculty-peer-browser [aria-label="Selected record details"] > div { @apply max-h-[45dvh]; }
+}
+
+/* Desktop review lists and selected feedback scroll within the available page space. */
+@media (min-width: 901px) {
+    .faculty-portal:has(.faculty-peer-browser) { @apply h-dvh; }
+    .faculty-portal:has(.faculty-peer-browser) > .faculty-header,
+    .faculty-portal:has(.faculty-peer-browser) > .campus-banner,
+    .faculty-portal:has(.faculty-peer-browser) > .faculty-footer { @apply shrink-0; }
+    .faculty-portal:has(.faculty-peer-browser) .faculty-content,
+    .faculty-portal:has(.faculty-peer-browser) .faculty-detail-page { @apply flex min-h-0 flex-1 flex-col; }
+    .faculty-portal:has(.faculty-peer-browser) .faculty-detail-page { @apply p-3; }
+    .faculty-portal:has(.faculty-peer-browser) .faculty-page-title { @apply mb-2 shrink-0 text-xl; }
+    .faculty-portal:has(.faculty-peer-browser) .faculty-toolbar { @apply shrink-0 py-1; }
+    .faculty-peer-browser { @apply flex-1; }
+    .faculty-peer-browser > :not(.faculty-record-layout) { @apply shrink-0; }
+    .faculty-peer-browser .faculty-record-layout { @apply min-h-0 flex-1; }
+    .faculty-peer-browser [aria-label="Peer review records"] { @apply min-h-0 max-h-none; }
+    .faculty-peer-browser [aria-label="Selected record details"] { @apply flex min-h-0 flex-col; }
+    .faculty-peer-browser [aria-label="Selected record details"] > h3 { @apply shrink-0; }
+    .faculty-peer-browser [aria-label="Selected record details"] > div { @apply min-h-0 max-h-none flex-1 overflow-y-auto; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+    .faculty-peer-browser > p:first-child { @apply py-1; }
+    .faculty-peer-browser .faculty-record-tools { @apply p-2; }
+    .faculty-peer-browser .faculty-record-tools input { @apply py-1.5; }
+    .faculty-portal:has(.faculty-peer-browser) .faculty-footer { @apply py-2; }
+}
+
+/* One archive list; available PDFs open outside the dashboard at full browser size. */
+.faculty-archive-browser { @apply flex min-h-0 flex-col gap-3; }
+.faculty-archive-notice { @apply rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-950; }
+.faculty-archive-browser > div:not(.faculty-archive-panel) { @apply rounded-xl border-blue-100 bg-blue-50/40; }
+.faculty-archive-panel { @apply flex min-h-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm; }
+.faculty-archive-heading { @apply flex shrink-0 items-center justify-between gap-3 bg-[#1e3a5f] px-4 py-3 text-white; }
+.faculty-archive-heading h3 { @apply flex items-center gap-2 text-sm font-semibold; }
+.faculty-archive-heading .portal-icon { @apply !bg-sky-300; }
+.faculty-archive-heading > span { @apply text-xs text-blue-100; }
+.faculty-archive-tools { @apply flex shrink-0 flex-wrap items-center justify-between gap-2 p-3; }
+.faculty-archive-tools label { @apply w-full max-w-lg; }
+.faculty-archive-tools > span { @apply text-xs text-slate-500; }
+.faculty-archive-scroll { @apply max-h-[52dvh] overflow-y-auto px-3 [scrollbar-gutter:stable]; }
+.faculty-archive-entry { @apply flex items-center gap-3 border-t border-slate-200 py-3; }
+.faculty-archive-file-icon { @apply grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-800; }
+.faculty-archive-entry-info { @apply min-w-0 flex-1; }
+.faculty-archive-entry-info > div { @apply flex flex-wrap items-center gap-2; }
+.faculty-archive-entry h4 { @apply text-sm font-semibold; }
+.faculty-archive-status { @apply rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium capitalize text-slate-700; }
+.faculty-archive-supplied { @apply bg-teal-100 text-teal-900; }
+.faculty-archive-mock { @apply bg-violet-100 text-violet-900; }
+.faculty-archive-entry-info p { @apply mt-0.5 text-xs text-slate-500; }
+.faculty-archive-entry-info .faculty-archive-title { @apply text-slate-800; }
+.faculty-archive-filename { @apply break-all text-[11px]; }
+.faculty-archive-entry-actions { @apply flex shrink-0 flex-wrap items-center gap-2; }
+.faculty-archive-entry-actions a { @apply inline-flex items-center gap-1.5 rounded-lg bg-blue-800 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-900; }
+.faculty-archive-entry-actions .faculty-archive-download { @apply border border-blue-200 bg-white text-blue-900 hover:bg-blue-50; }
+.faculty-archive-entry-actions button { @apply rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500; }
+@media (min-width: 901px) {
+    .faculty-portal:has(.faculty-archive-browser) { @apply h-dvh; }
+    .faculty-portal:has(.faculty-archive-browser) > .faculty-header,
+    .faculty-portal:has(.faculty-archive-browser) > .campus-banner,
+    .faculty-portal:has(.faculty-archive-browser) > .faculty-footer { @apply shrink-0; }
+    .faculty-portal:has(.faculty-archive-browser) .faculty-content,
+    .faculty-portal:has(.faculty-archive-browser) .faculty-detail-page { @apply flex min-h-0 flex-1 flex-col; }
+    .faculty-portal:has(.faculty-archive-browser) .faculty-detail-page { @apply p-3; }
+    .faculty-portal:has(.faculty-archive-browser) .faculty-page-title { @apply mb-2 shrink-0 text-xl; }
+    .faculty-portal:has(.faculty-archive-browser) .faculty-toolbar { @apply shrink-0 py-1; }
+    .faculty-archive-browser,
+    .faculty-archive-panel { @apply flex-1; }
+    .faculty-archive-notice,
+    .faculty-archive-browser > div:not(.faculty-archive-panel) { @apply shrink-0; }
+    .faculty-archive-scroll { @apply min-h-0 max-h-none flex-1; }
+}
+@media (max-width: 700px) {
+    .faculty-archive-entry { @apply flex-wrap items-start; }
+    .faculty-archive-entry-actions { @apply ml-0 w-full; }
+    .faculty-archive-tools > span { @apply text-[11px]; }
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+    .faculty-archive-notice { @apply py-1 text-[11px]; }
+    .faculty-archive-browser > div:not(.faculty-archive-panel) { @apply gap-2 p-2; }
+    .faculty-archive-browser > div:not(.faculty-archive-panel) label { @apply flex items-center gap-2 text-xs; }
+    .faculty-archive-browser select { @apply py-1.5 text-xs; }
+    .faculty-archive-heading { @apply py-2; }
+    .faculty-archive-tools { @apply p-2; }
+    .faculty-archive-tools .faculty-list-search { @apply py-1.5; }
+    .faculty-archive-entry { @apply py-2; }
+    .faculty-portal:has(.faculty-archive-browser) .faculty-footer { @apply py-2; }
+}
+
+/* Dashboard summary links open the exact semester/status behind each count. */
+button.faculty-summary-card { @apply text-left transition-shadow hover:border-blue-300 hover:shadow-md; }
+.faculty-metric-label { @apply mt-1 block text-xs font-medium text-slate-600; }
+.faculty-dashboard-filter { @apply flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs; }
+.faculty-dashboard-filter button { @apply font-semibold text-blue-800 underline; }
+
+/* Summary filters are keyboard buttons and make the active category visible. */
+button.faculty-summary-card[aria-pressed="true"] { @apply border-blue-500 ring-1 ring-blue-200; }
+.faculty-summary-filter-note { @apply flex flex-wrap items-center gap-2 text-[11px] text-slate-600; }
+.faculty-summary-filter-note button { @apply font-semibold text-blue-800 underline; }
+.faculty-roster-filter-label { @apply ml-auto rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium; }
+.faculty-roster-heading .faculty-roster-filter-clear { @apply rounded-md border border-white/40 bg-white/10 px-2 py-1 text-[10px] font-semibold text-white hover:bg-white/20; }
+.faculty-peer-browser .faculty-dashboard-filter { @apply shrink-0; }
