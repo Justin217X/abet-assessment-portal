@@ -10,7 +10,7 @@
  * - source_connectors.py and Django: Connect approved Canvas and roster refresh.
  * - Add the CSV/Excel roster reader and checked saving before enabling upload.
  * - EvidenceSelector.tsx and Django: Connect approved student files and uploads.
- * - reports app: Generate, preview, and store the combined Final Instrument PDF.
+ * - reports app: Connect production report generation to saved versions and original Canvas files, and store finalized PDFs.
  * - Connect submission, revision, and archiving without overwriting earlier submitted versions.
  * - Keep Canvas scores and rubrics read-only; corrections belong in Canvas.
  * - Check explanation requirements and sample-selection rules against the agreed report format.
@@ -259,13 +259,26 @@ function AssessmentReview({
 
     // Only fictional data is supported. The backend checks selected IDs against
     // the selected assessment; it does not trust the browser's readiness state.
-    function downloadDemoFinalReport() {
+    
+    function generateDemoFinalReport(mode: "preview" | "download") {
         if (!ready || generating || editing) return
+
+        // Open the preview tab during the click so browsers don't block it.
+        const previewTab = mode === "preview" ? window.open("about:blank", "_blank") : null
+
+        if (mode === "preview" && !previewTab) {
+            setSaveMessage("Could not open the preview. Please allow pop-ups for this site.")
+            return
+        }
+
+        if (previewTab) previewTab.opener = null
+
         const params = new URLSearchParams({
             assessment_id: assessment.id,
             explanation: draft.explanation,
         })
         selectedEvidence.forEach((item) => params.append("evidence_id", item.id))
+
         setGenerating(true)
         fetch(`/api/demo/final-instrument-demo/?${params}`)
             .then(async (response) => {
@@ -277,18 +290,29 @@ function AssessmentReview({
             })
             .then((blob) => {
                 const url = URL.createObjectURL(blob)
-                const link = document.createElement("a")
-                link.href = url
-                link.download = `fictional_final_instrument_${assessment.id}.pdf`
-                document.body.append(link)
-                link.click()
-                link.remove()
-                setTimeout(() => URL.revokeObjectURL(url), 1000)
-                setSaveMessage("Fictional demonstration report generated; no original Canvas attachments were used.")
+
+                if (mode === "preview" && previewTab) {
+                    previewTab.location.href = url
+                    setTimeout(() => URL.revokeObjectURL(url), 60000)
+                    setSaveMessage("Opened fictional report preview in a new tab.")
+                } else {
+                    const link = document.createElement("a")
+                    link.href = url
+                    link.download = `fictional_final_instrument_${assessment.id}.pdf`
+                    document.body.append(link)
+                    link.click()
+                    link.remove()
+                    setTimeout(() => URL.revokeObjectURL(url), 1000)
+                    setSaveMessage("Fictional demonstration report generated; no original Canvas attachments were used.")
+                }
             })
-            .catch((reason: unknown) => setSaveMessage(reason instanceof Error ? reason.message : "Could not generate demo report."))
+            .catch((reason: unknown) => {
+                previewTab?.close()
+                setSaveMessage(reason instanceof Error ? reason.message : "Could not generate demo report.")
+            })
             .finally(() => setGenerating(false))
     }
+
 
     // !!! TODO (backend): Save drafts/confirmation through an authenticated Django API.
     // Keep submitted versions unchanged and create a new report revision for later edits. [SD]
@@ -446,7 +470,7 @@ function AssessmentReview({
                 </div>
             </div>
 
-            <p className="faculty-report-guidance rounded-md bg-slate-50 px-3 py-2 text-sm">{editing ? "Edit the portal explanation and evidence below, then save and return to review." : "Review the report information below. Correct scores or rubric details in Canvas; review student membership on View roster."} <span className="font-medium">Combined PDF preview is pending; demo PDF download uses fictional data.</span></p>
+            <p className="faculty-report-guidance rounded-md bg-slate-50 px-3 py-2 text-sm">{editing ? "Edit the portal explanation and evidence below, then save and return to review." : "Review the report information below. Correct scores or rubric details in Canvas; review student membership on View roster."} <span className="font-medium">Demo PDF preview and download use fictional data.</span></p>
             <div role="region" aria-label="Final Instrument Report review" tabIndex={0} className="faculty-report-region overflow-x-auto pb-1">
                 <div className="faculty-report-grid grid min-w-0 grid-cols-2 items-stretch gap-3">
                     <section className={card} aria-labelledby="report-pi-heading">
@@ -505,9 +529,9 @@ function AssessmentReview({
                 </div>
             </div>
 
-            {/* !!! TODO (PDF/backend): Replace the on-screen data review with an inline combined PDF preview
-                from this same saved report version. Regenerate after source/draft corrections; do not edit
-                the generated PDF. Finalize/archive one PDF and preserve earlier submitted versions. [SD] */}
+            {/* TODO: Add an inline preview for saved report versions.
+                The current demo opens the generated PDF in a new tab.
+                Finalized reports must preserve earlier submitted versions. */}
             <section aria-label="Report readiness and actions" className="faculty-report-actions rounded-lg border border-slate-300 bg-slate-50 p-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0 flex-1 space-y-1">
@@ -517,15 +541,28 @@ function AssessmentReview({
                     </div>
                     <div className="flex flex-wrap gap-2">
                         {editing ? <button type="button" onClick={() => { if (saveDraft()) setEditing(false) }} className="rounded-md border border-slate-400 bg-white px-4 py-2 text-sm font-semibold">Save Draft &amp; Return to Review</button> : <button type="button" onClick={() => { setEditing(true); setSaveMessage("") }} className="rounded-md border border-slate-400 bg-white px-4 py-2 text-sm font-semibold">Edit report details</button>}
-                        <PendingAction label="Preview combined PDF" />
+                        <button
+                            type="button"
+                            disabled={!ready || editing || generating}
+                            onClick={() => generateDemoFinalReport("preview")}
+                            className="rounded-md border border-slate-400 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-60"
+                        >
+                            Preview combined PDF
+                        </button>
                         <PendingAction label="Save draft to server" />
                         <PendingAction label="Submit for peer review" />
                         <PendingAction label="Archive finalized report" />
-                        <button type="button" disabled={!ready || editing || generating} onClick={downloadDemoFinalReport} className="rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60" title="Development-only PDF using fictional student-work previews">{generating ? "Generating demo PDF…" : "Generate Demo Final Instrument Report PDF"}</button>
+                        <button 
+                            type="button"
+                            disabled={!ready || editing || generating}
+                            onClick={() => generateDemoFinalReport("download")}
+                            className="rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                            title="Development-only PDF using fictional student-work previews">{generating ? "Generating demo PDF…" : "Generate Demo Final Instrument Report PDF"}
+                        </button>
                     </div>
                 </div>
                 <p role="status" className="mt-2 text-xs text-slate-600">{saveMessage || (ready ? "Inputs ready for review." : "Complete the missing inputs before generation.")}</p>
-                <p className="mt-1 text-xs text-slate-600">Draft saving is browser-only. Demo PDFs use generated fictional work, not original Canvas files. Final report generation and archive saving remain pending.</p>
+                <p className="mt-1 text-xs text-slate-600">Draft saving is browser-only. Demo PDFs use generated fictional work, not original Canvas files. Production report generation with original Canvas files and archive saving remain pending.</p>
             </section>
         </div>
     )
