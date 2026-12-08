@@ -9,6 +9,12 @@ from . import views
 
 
 urlpatterns = [
+    path('final-instrument-demo/', views.demo_selected_final_report, name='demo-selected-final-instrument-report'),
+    path(
+        'combined-report/',
+        views.demo_combined_report,
+        name='demo-combined-report',
+    ),
     path(
         'rubric-report/',
         views.demo_rubric_report,
