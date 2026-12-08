@@ -15,6 +15,7 @@
  */
 
 import { Button } from "../../Button"
+import { SignInHelp } from "../../components/SignInHelp"
 import { SignInCard } from "../../components/SignInCard"
 
 type PortalSignInPageProps = {
@@ -52,6 +53,7 @@ export function PortalSignInPage({ onBack }: PortalSignInPageProps) {
 
                 <Button className="w-full opacity-60">Sign in</Button>
             </fieldset>
+            <SignInHelp />
 
                 <Button variant="secondary" className="mt-6" onClick={onBack}>
                     Back to sign-in

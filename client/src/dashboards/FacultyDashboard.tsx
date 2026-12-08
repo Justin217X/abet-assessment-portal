@@ -24,6 +24,7 @@
 
 import { useEffect, useId, useState } from "react"
 import type { CSSProperties } from "react"
+import { WorkspaceHelp } from "../components/WorkspaceHelp"
 import { PortalIcon } from "../components/PortalIcon"
 import { FacultyDeadlineCalendar } from "../components/FacultyDeadlineCalendar"
 import { CampusBanner } from "../components/CampusBanner"
@@ -114,6 +115,7 @@ export function FacultyDashboard({ onBackToSignIn }: FacultyDashboardProps) {
                 <div className="faculty-header-actions">
                     <span>Faculty workspace</span>
                     <span className="faculty-header-avatar" aria-label={`Demo profile: ${sampleFaculty.name}`}>{sampleFaculty.initials}</span>
+                    <WorkspaceHelp role="Faculty" />
                     {/* !!! Real session sign-out must be connected in App.tsx. [SD] */}
                     <button type="button" onClick={onBackToSignIn}><PortalIcon name="log-out" />Sign out</button>
                 </div>
@@ -130,7 +132,6 @@ export function FacultyDashboard({ onBackToSignIn }: FacultyDashboardProps) {
                         aria-label={label} aria-current={activePage === id ? "page" : undefined} onClick={() => { setAssessmentLinkFilter(null); setReviewLinkSemester(""); setActivePage(id) }}>
                         <PortalIcon name={icon} /><span className="faculty-nav-full">{label}</span><span className="faculty-nav-short" aria-hidden="true">{{ dashboard: "Dashboard", assessments: "My work", roster: "Roster", report: "Final report", reviews: "Reviews", archive: "Archive" }[id]}</span>
                     </button>)}</nav>
-                    <span className="faculty-demo-label">Design preview · AI-generated mock data</span>
                 </div>
                 {loadError && <p role="alert" className="mb-3 rounded-lg bg-red-50 p-3">{loadError}</p>}
                 {!data && !loadError && <p role="status" className="mb-3">Loading fictional records from Django…</p>}

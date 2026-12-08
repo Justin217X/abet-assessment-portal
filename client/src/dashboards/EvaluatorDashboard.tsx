@@ -7,8 +7,8 @@
  * - App.tsx: Make Sign out end the real portal session.
  * - EvaluatorReportArchive.tsx: Show actual released reports and evidence.
  * - EvaluatorSupportingDocuments.tsx: Load released supporting documents.
- * - RoleDataPage.tsx: Load released improvement actions and follow-up results.
- * - Replace the three PendingEvaluatorAction buttons below with working
+ * - EvaluatorRecordsPage.tsx: Load authorized improvement actions and follow-up results.
+ * - Replace pending controls in EvaluatorRecordsPage.tsx with working
  *   preview, download, and follow-up evidence actions.
  * - Update the preview messages below when these connections work.
  * [SD]
@@ -21,8 +21,8 @@ import { DashboardLayout } from "../components/DashboardLayout"
 import { PortalIcon } from "../components/PortalIcon"
 import { EvaluatorReportArchive } from "../components/EvaluatorReportArchive"
 import { EvaluatorSupportingDocuments } from "../components/EvaluatorSupportingDocuments"
-import { PendingEvaluatorAction } from "../components/PendingEvaluatorAction"
-import { RoleDataPage } from "../components/RoleDataPage"
+import { EvaluatorRecordsPage } from "../components/EvaluatorRecordsPage"
+import "../styles/EvaluatorDashboard.css"
 
 type Props = { onBackToSignIn: () => void }
 
@@ -39,16 +39,15 @@ export function EvaluatorDashboard({ onBackToSignIn }: Props) {
 
     // Remember the open page. Start with Assessment reports & evidence.
     const [activePage, setActivePage] = useState<Page>("reports")
+    const [reportSelection, setReportSelection] = useState("")
 
     // Create a button for each menu option.
     const navigation = <>
-        {menu.map((item) => <button type="button" key={item.id} aria-current={activePage === item.id ? "page" : undefined} onClick={() => setActivePage(item.id)}><PortalIcon name={item.icon} />{item.label}</button>)}
+        {menu.map((item) => <button type="button" key={item.id} aria-label={item.label} aria-current={activePage === item.id ? "page" : undefined} onClick={() => { setActivePage(item.id); setReportSelection("") }}><PortalIcon name={item.icon} /><span className="evaluator-nav-full">{item.label}</span><span className="evaluator-nav-short" aria-hidden="true">{item.id === "reports" ? "Reports" : item.id === "documents" ? "Documents" : "Actions"}</span></button>)}
 
     </>
-    return <DashboardLayout role="ABET Evaluator" title={menu.find((item) => item.id === activePage)!.label} navigation={navigation} onSignOut={onBackToSignIn}>
-        <p className="mb-3 rounded-md bg-blue-50 px-3 py-2 text-sm">Evaluator review workspace · Read-only design preview. Live sign-in and document release permissions are pending.</p>
-
-        {/* Open the report archive, supporting documents, or improvement actions. The improvement actions section below also contains pending buttons. */}
-        {activePage === "reports" ? <EvaluatorReportArchive /> : activePage === "documents" ? <EvaluatorSupportingDocuments /> : <div className="space-y-3"><p className="text-sm">Review findings, improvement decisions, actions taken, and follow-up results. Actions Report generation and archived document links are pending.</p><div className="flex flex-wrap gap-2"><PendingEvaluatorAction label="Preview Actions Report" /><PendingEvaluatorAction label="Download Actions Report" /><PendingEvaluatorAction label="View follow-up evidence" /></div><RoleDataPage key={activePage} role="ABET Evaluator" view={activePage} /></div>}
+    return <DashboardLayout className="evaluator-portal" role="ABET Evaluator" headerActions={<span className="evaluator-read-only">Read-only demo</span>} showPreviewStatus={false} showWorkspaceHelp={false} title={menu.find((item) => item.id === activePage)!.label} navigation={navigation} onSignOut={onBackToSignIn}>
+        {/* Each page keeps its own filters. Linked actions open the exact released report. */}
+        {activePage === "reports" ? <EvaluatorReportArchive key={reportSelection} initialSelectedId={reportSelection} /> : activePage === "documents" ? <EvaluatorSupportingDocuments /> : <EvaluatorRecordsPage view="improvement" onOpenReport={(id) => { setReportSelection(id); setActivePage("reports") }} />}
     </DashboardLayout>
 }

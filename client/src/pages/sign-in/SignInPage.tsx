@@ -15,6 +15,7 @@
  */
 
 import { Button } from "../../Button"
+import { SignInHelp } from "../../components/SignInHelp"
 import { SignInCard } from "../../components/SignInCard"
 
 type SignInPageProps = {
@@ -54,6 +55,8 @@ export function SignInPage({
                     Both options open UI previews.
                 </p>
             </div>
+
+            <SignInHelp />
 
             {/* !!! TODO: Remove this demo section once real sign-in opens the assigned dashboard.
             Remove the four demo callbacks from SignInPageProps, the parameter list,

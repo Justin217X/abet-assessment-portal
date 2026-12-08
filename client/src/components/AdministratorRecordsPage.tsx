@@ -1,0 +1,77 @@
+/**
+ * File: AdministratorRecordsPage.tsx
+ * Purpose: Shows the Administrator dashboard, users, settings and errors.
+ * Summary buttons open matching records; changes stay disabled in this preview.
+ * !!! All records are fictional. Real sign-in and permission checks are pending. [SD]
+ * !!! Account changes, settings saving and import retries are not connected yet. [SD]
+ */
+import { useEffect, useState } from "react"
+import { loadPortalData } from "../api/portalData"
+import type { PortalData } from "../api/portalData"
+import { PendingAction } from "./PendingAction"
+import { PortalIcon } from "./PortalIcon"
+
+type Page = "overview" | "users" | "settings" | "errors"
+type Props = { view: Page; initialSelectedId?: string; initialSummary?: string; onNavigate: (page: Page | "activity", id?: string, summary?: string) => void }
+type Row = { id: string; title: string; subtitle: string; status: string; description: string; details: [string, string][]; category?: string; date?: string; occurredAt?: string; failed?: boolean; activeGrants?: number; expiring?: boolean }
+type Metric = { id: string; label: string; count: number; icon: string }
+function Metrics({ items, selected, onSelect }: { items: Metric[]; selected?: string; onSelect: (id: string) => void }) {
+    return <div className="coordinator-metrics" aria-label="Administrator summary">{items.map((item, index) => <button type="button" key={item.id} className={`coordinator-metric coordinator-metric-${["blue", "amber", "teal", "violet"][index]}`} aria-pressed={selected === item.id} onClick={() => onSelect(item.id)}><span className="coordinator-metric-icon"><PortalIcon name={item.icon} /></span><div><strong>{item.count}</strong><span className="coordinator-metric-label">{item.label}</span></div></button>)}</div>
+}
+export function AdministratorRecordsPage({ view, initialSelectedId = "", initialSummary = "all", onNavigate }: Props) {
+    const [data, setData] = useState<PortalData | null>(null)
+    const [error, setError] = useState("")
+    const [search, setSearch] = useState("")
+    const [summary, setSummary] = useState(initialSummary)
+    const [selection, setSelection] = useState(initialSelectedId)
+    const [date, setDate] = useState("")
+    useEffect(() => {
+        const controller = new AbortController()
+        loadPortalData(controller.signal).then(setData).catch((reason: unknown) => { if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : "Could not load Administrator records.") })
+        return () => controller.abort()
+    }, [])
+    if (error) return <p role="alert">{error}</p>
+    if (!data) return <p role="status">Loading Administrator records...</p>
+    const now = new Date()
+    const today = data.metadata.current_date ?? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
+    const soon = new Date(`${today}T12:00:00Z`); soon.setUTCDate(soon.getUTCDate() + 7)
+    const soonDay = soon.toISOString().slice(0, 10)
+    const unresolved = data.application_errors.filter((row) => row.status !== "resolved")
+    const completedImports = data.imports.filter((row) => row.status === "completed").length
+    const percent = data.imports.length ? Math.round(completedImports / data.imports.length * 100) : 0
+    const pretty = (value: string) => value.replaceAll("_", " ")
+    const person = (id: string) => data.users.find((row) => row.id === id)?.name ?? "Not recorded"
+    const localDate = (value: string) => { const d = new Date(value); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` }
+    if (view === "overview") return <div className="coordinator-schedules administrator-overview">
+        <p className="administrator-notice">AI-generated demo records. University connections, sign-in and production permissions are pending.</p>
+        <Metrics items={[{ id: "users", label: "User profiles", count: data.users.length, icon: "users" }, { id: "evaluators", label: "Evaluator profiles", count: data.users.filter((row) => row.roles.includes("evaluator")).length, icon: "file-text" }, { id: "settings", label: "Application settings", count: Object.keys(data.settings).length, icon: "clipboard-list" }, { id: "errors", label: "Unresolved errors", count: unresolved.length, icon: "circle-exclamation-point" }]} onSelect={(id) => onNavigate(id === "evaluators" ? "users" : id as Page, "", id === "evaluators" ? "evaluators" : id === "errors" ? "unresolved" : "all")} />
+        <div className="administrator-overview-grid">
+            <section className="administrator-panel"><header><h3><PortalIcon name="clock" />Import status</h3><span>{data.imports.length} records</span></header><div className="administrator-scroll"><div className="administrator-import-progress"><div className="coordinator-ring" role="progressbar" aria-label="Import completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={data.imports.length ? percent : undefined} aria-valuetext={`${completedImports} of ${data.imports.length} imports completed`}><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" className="coordinator-ring-track" /><circle cx="22" cy="22" r="18" className="coordinator-ring-value" pathLength="100" strokeDasharray={`${percent} 100`} /></svg><span>{data.imports.length ? `${percent}%` : "--"}</span></div><p><strong>{completedImports} of {data.imports.length} imports completed</strong><span>Demo import records; live university syncing is pending.</span></p></div>{data.imports.map((row) => <details className="administrator-import-row" key={row.id}><summary>{pretty(row.source)} <span>{row.status}</span></summary><dl><div><dt>Import ID</dt><dd>{row.id}</dd></div><div><dt>Requested by</dt><dd>{person(row.requested_by)}</dd></div><div><dt>Finished</dt><dd>{row.finished_at ? new Date(row.finished_at).toLocaleString() : "Not recorded"}</dd></div></dl></details>)}{!data.imports.length && <p>No import records loaded.</p>}<div className="administrator-actions"><button type="button" onClick={() => onNavigate("activity")}>View activity history</button></div></div></section>
+            <section className="administrator-panel"><header><h3><PortalIcon name="clipboard-list" />Connection status</h3></header><div className="administrator-scroll"><ul className="administrator-connections">{Object.entries(data.settings).filter(([key]) => key.includes("connection") || key.includes("authentication")).map(([key, value]) => <li key={key}><div><strong>{pretty(key)}</strong><span>{pretty(value)}</span></div><button type="button" aria-label={`View setting: ${pretty(key)}`} onClick={() => onNavigate("settings", key)}>View setting</button></li>)}</ul><p>Mock connections do not confirm a live Canvas, LionPath or SSO connection.</p></div></section>
+            <section className="administrator-panel administrator-attention"><header><h3><PortalIcon name="circle-exclamation-point" />Needs attention</h3></header><div className="administrator-scroll">{unresolved.length ? unresolved.map((row) => <article key={row.id}><h4>{pretty(row.kind)}</h4><p><time dateTime={row.occurred_at}>{new Date(row.occurred_at).toLocaleString()}</time> / {row.message}</p><button type="button" onClick={() => onNavigate("errors", row.id)}>View error details</button></article>) : <p>No unresolved errors in the current demo records.</p>}<p>Real authentication and connection setup remain pending. Review their status in Application settings.</p></div></section>
+        </div>
+    </div>
+
+    // These settings are supplied demo values, never credentials read from the environment.
+    const rows: Row[] = view === "users" ? data.users.map((user) => {
+        const grants = data.access_grants.filter((grant) => grant.user_id === user.id)
+        const active = grants.filter((grant) => grant.expires_on >= today)
+        return { id: user.id, title: user.name, subtitle: user.roles.join(" / "), status: "Fictional profile", description: user.email, activeGrants: active.length, expiring: active.some((grant) => grant.expires_on <= soonDay), category: user.roles.includes("evaluator") ? "evaluators" : "other", details: [["User ID", user.id], ["Email", user.email], ["Assigned roles", user.roles.join(" / ") || "None recorded"], ["Account status", "Demo profile only; no login credentials created"], ["Effective function permissions", "Not connected; roles alone do not list individual permissions"], ["Record access", grants.length ? grants.map((grant) => `${grant.report_ids.length} report records / expires ${grant.expires_on} / ${grant.expires_on >= today ? "Active demo grant" : "Expired demo grant"}`).join("; ") : "No demo report grants recorded"]] }
+    }) : view === "settings" ? Object.entries(data.settings).map(([key, value]) => ({ id: key, title: pretty(key), subtitle: "Application setting", status: "Read-only mock value", description: pretty(value), category: key.includes("connection") ? "connections" : key.includes("authentication") ? "authentication" : "other", details: [["Setting key", key], ["Current demo value", value], ["Editing", "Not connected"], ["Source", "Shared fictional demo data; not a live system status check"]] })) : data.application_errors.map((error): Row => {
+        const imported = data.imports.find((row) => row.id === error.import_id)
+        return { id: error.id, title: pretty(error.kind), subtitle: new Date(error.occurred_at).toLocaleString(), status: error.status, description: error.message, date: localDate(error.occurred_at), occurredAt: error.occurred_at, failed: imported?.status === "failed", details: [["Recorded time", new Date(error.occurred_at).toLocaleString()], ["Timezone", Intl.DateTimeFormat().resolvedOptions().timeZone], ["Error status", error.status], ["Diagnostic description", error.message], ["Import ID", error.import_id], ["Import source", imported ? pretty(imported.source) : "Not recorded"], ["Import status", imported?.status ?? "Not recorded"], ["Requested by", imported ? person(imported.requested_by) : "Not recorded"], ["Import finished", imported?.finished_at ? new Date(imported.finished_at).toLocaleString() : "Not recorded"]] }
+    }).sort((a, b) => (b.occurredAt ?? "").localeCompare(a.occurredAt ?? ""))
+    const base = rows.filter((row) => (!date || row.date === date) && `${row.title} ${row.subtitle} ${row.status} ${row.description} ${row.details.map(([key, value]) => `${key} ${value}`).join(" ")}`.toLowerCase().includes(search.trim().toLowerCase()))
+    const matches = (row: Row, filter: string) => filter === "all" || (view === "users" ? filter === "evaluators" ? row.category === "evaluators" : filter === "active" ? Boolean(row.activeGrants) : Boolean(row.expiring) : view === "settings" ? row.category === filter : filter === "unresolved" ? row.status !== "resolved" : filter === "resolved" ? row.status === "resolved" : Boolean(row.failed))
+    const visible = base.filter((row) => matches(row, summary))
+    const selected = visible.find((row) => row.id === selection)
+    const metricDefs = view === "users" ? [{ id: "all", label: "All profiles", icon: "users" }, { id: "evaluators", label: "Evaluator profiles", icon: "file-text" }, { id: "active", label: "With active demo grants", icon: "circle-check" }, { id: "expiring", label: "Grants expiring in 7 days", icon: "clock" }] : view === "settings" ? [{ id: "all", label: "All settings", icon: "clipboard-list" }, { id: "connections", label: "Connection settings", icon: "archive" }, { id: "authentication", label: "Authentication settings", icon: "users" }, { id: "other", label: "Other settings", icon: "file-text" }] : [{ id: "all", label: "All recorded errors", icon: "circle-exclamation-point" }, { id: "unresolved", label: "Unresolved errors", icon: "clock" }, { id: "resolved", label: "Resolved errors", icon: "circle-check" }, { id: "failed", label: "Failed import errors", icon: "file-text" }]
+    const actions = view === "users" ? ["Add evaluator account", "Manage roles and access", "Edit record access", "Set access expiration"] : view === "settings" ? ["Edit application setting", "Test connection"] : ["Retry failed import", "Mark error resolved"]
+    return <div className="coordinator-schedules administrator-records">
+        <p className="administrator-notice">{view === "users" ? "Fictional profiles and demo grants. No real credentials are created here. Production role and record permissions are pending." : view === "settings" ? "Read-only demo configuration. Editing, connection tests and live integrations are pending." : "Fictional error and import records. Retry and resolution controls are pending."}</p>
+        <Metrics items={metricDefs.map((item) => ({ ...item, count: base.filter((row) => matches(row, item.id)).length }))} selected={summary} onSelect={(id) => { setSummary(id); setSelection("") }} />
+        <div className="administrator-filters"><label>Search {view === "users" ? "users" : view === "settings" ? "settings" : "errors"}<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={view === "users" ? "Name, role or email" : view === "settings" ? "Setting or value" : "Error, import or status"} /></label>{view === "errors" && <label>Recorded date<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>}<button type="button" onClick={() => { setSearch(""); setDate(""); setSummary("all"); setSelection("") }}>Clear filters</button></div>
+        {summary !== "all" && <div className="coordinator-schedule-filter-note"><span>Showing: {metricDefs.find((item) => item.id === summary)?.label}</span><button type="button" onClick={() => setSummary("all")}>Clear summary filter</button></div>}
+        <div className="administrator-columns"><section className="administrator-panel"><header><h3><PortalIcon name={view === "users" ? "users" : view === "settings" ? "clipboard-list" : "circle-exclamation-point"} />{view === "users" ? "Users & access" : view === "settings" ? "Application settings" : "Recorded errors"}</h3><span>{visible.length} of {base.length}</span></header><div role="region" aria-label="Administrator records" tabIndex={0} className="administrator-scroll"><ul className="administrator-record-list">{visible.map((row) => <li key={row.id} className={selected?.id === row.id ? "is-selected" : ""}><h4>{row.title}</h4><p>{row.subtitle}</p><p>{row.description}</p><span className={`administrator-status ${row.status === "resolved" ? "is-complete" : ""}`}>{row.status}</span><button type="button" aria-label={`View details: ${row.title}`} aria-pressed={selected?.id === row.id} onClick={() => setSelection(row.id)}>View details</button></li>)}</ul>{!visible.length && <p role="status">No records match your search and filters.</p>}</div></section><section className="administrator-panel" aria-label="Administrator record details"><header><h3><PortalIcon name="file-text" />{view === "users" ? "User access details" : view === "settings" ? "Setting details" : "Error & import details"}</h3></header><div className="administrator-scroll">{selected ? <><h4>{selected.title}</h4><dl>{selected.details.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl><div className="administrator-actions">{actions.map((label) => <PendingAction key={label} label={label} />)}</div></> : <p>Choose a record to view its details and planned actions.</p>}</div></section></div>
+    </div>
+}
