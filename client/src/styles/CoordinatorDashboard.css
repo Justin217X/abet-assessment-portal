@@ -1,0 +1,451 @@
+/**
+ * File: CoordinatorDashboard.css
+ * Purpose: Styles Coordinator navigation, dashboard, lists and planning forms with Tailwind.
+ * Shared header colors and fonts stay in index.css and DashboardStyles.css.
+ */
+@reference "../index.css";
+.coordinator-portal .faculty-toolbar { @apply gap-2 py-2; }
+.coordinator-portal .faculty-toolbar nav { @apply grid min-w-0 flex-1 grid-cols-6 gap-1 overflow-visible; }
+.coordinator-portal .faculty-toolbar nav > button,
+.coordinator-portal .coordinator-more > summary { @apply flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-3 text-center text-xs font-medium; }
+.coordinator-portal .faculty-toolbar nav > button { @apply whitespace-normal; }
+.coordinator-more { @apply relative min-w-0; }
+.coordinator-more > summary { @apply cursor-pointer list-none; }
+.coordinator-more > summary::-webkit-details-marker { display: none; }
+.coordinator-more > summary[aria-current="page"],
+.coordinator-more[open] > summary { @apply bg-[#1e3a5f] text-white; }
+.coordinator-more-menu { @apply absolute right-0 top-full z-50 mt-1 grid w-60 gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg; }
+.coordinator-portal .coordinator-more-menu button { @apply w-full justify-start whitespace-normal rounded-lg px-3 py-2 text-left text-xs; }
+.coordinator-portal .coordinator-more-menu button:hover { @apply bg-blue-50; }
+.coordinator-portal .coordinator-more-menu button[aria-current="page"] { @apply bg-[#1e3a5f] text-white; }
+.coordinator-portal .role-page-card { @apply rounded-xl shadow-sm; }
+.coordinator-portal .role-page-card > h2 { @apply bg-[#1e3a5f] py-2 text-sm text-white; }
+.coordinator-portal .role-page-card > h2::before { @apply hidden; }
+.coordinator-portal .role-page-card > h2 .portal-icon { @apply !bg-sky-300; }
+.coordinator-overview { @apply flex min-h-0 flex-col gap-3; }
+.coordinator-overview-toolbar { @apply flex flex-wrap items-end justify-between gap-2; }
+.coordinator-overview-toolbar label { @apply flex items-center gap-2 text-xs font-medium; }
+.coordinator-overview-toolbar select { @apply rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs; }
+.coordinator-overview-toolbar > div { @apply flex gap-2; }
+.coordinator-overview-toolbar button { @apply inline-flex items-center gap-2 rounded-lg border border-blue-800 bg-blue-800 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-900; }
+.coordinator-overview-toolbar button:first-child { @apply border-blue-200 bg-blue-50 text-blue-900 hover:bg-blue-100; }
+.coordinator-metrics { @apply grid grid-cols-4 gap-3; }
+.coordinator-metric { @apply flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm; }
+.coordinator-metric-icon { @apply grid size-10 shrink-0 place-items-center rounded-xl; }
+.coordinator-metric-blue .coordinator-metric-icon { @apply bg-blue-100 text-blue-800; }
+.coordinator-metric-amber .coordinator-metric-icon { @apply bg-amber-100 text-amber-800; }
+.coordinator-metric-violet .coordinator-metric-icon { @apply bg-violet-100 text-violet-800; }
+.coordinator-metric strong { @apply text-2xl font-bold leading-none tabular-nums; }
+.coordinator-metric h3 { @apply mt-1 text-xs text-slate-600; }
+.coordinator-ring { @apply relative size-12 shrink-0; }
+.coordinator-ring svg { @apply size-full -rotate-90; }
+.coordinator-ring circle { fill: none; stroke-width: 4; }
+.coordinator-ring-track { stroke: #ccfbf1; }
+.coordinator-ring-value { stroke: #0f766e; stroke-linecap: round; }
+.coordinator-ring > span { @apply absolute inset-0 grid place-items-center text-[11px] font-bold text-teal-800; }
+.coordinator-overview-grid { @apply grid min-h-0 grid-cols-[minmax(0,1.8fr)_minmax(16rem,1fr)] gap-3; }
+.coordinator-work-panel,
+.coordinator-review-panel { @apply flex min-h-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm; }
+.coordinator-work-panel > header,
+.coordinator-review-panel > header,
+.coordinator-overview .faculty-card-heading { @apply flex shrink-0 items-center justify-between gap-2 bg-[#1e3a5f] px-3 py-2 text-white; }
+.coordinator-work-panel h3,
+.coordinator-review-panel h3,
+.coordinator-overview .faculty-card-heading h2 { @apply flex items-center gap-2 text-sm font-semibold; }
+.coordinator-work-panel header .portal-icon { @apply !bg-amber-300; }
+.coordinator-review-panel header .portal-icon { @apply !bg-violet-300; }
+.coordinator-overview .faculty-card-heading .portal-icon { @apply !bg-teal-300; }
+.coordinator-overview .faculty-card-heading::before { @apply hidden; }
+.coordinator-work-panel > header > span { @apply text-[11px] text-blue-100; }
+.coordinator-work-search { @apply m-2 flex shrink-0 items-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-xs; }
+.coordinator-work-search input { @apply min-w-0 flex-1 outline-none; }
+.coordinator-work-search:focus-within { @apply outline-2 outline-blue-500; }
+.coordinator-work-list { @apply min-h-0 max-h-[40dvh] overflow-y-auto px-3 [scrollbar-gutter:stable]; }
+.coordinator-work-list article { @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 border-b border-slate-200 py-3; }
+.coordinator-work-list h4 { @apply text-sm font-semibold; }
+.coordinator-work-list p { @apply mt-0.5 text-xs text-slate-500; }
+.coordinator-work-list time { @apply col-span-full text-[11px] text-slate-500; }
+.coordinator-work-status { @apply rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold capitalize text-amber-900; }
+.coordinator-work-ready { @apply bg-teal-100 text-teal-900; }
+.coordinator-work-panel > footer { @apply shrink-0 px-3 py-2 text-right; }
+.coordinator-work-panel > footer button { @apply text-xs font-semibold text-blue-800 hover:underline; }
+.coordinator-overview-aside { @apply grid min-h-0 content-start gap-3; }
+.coordinator-review-panel > div { @apply grid gap-1 p-3; }
+.coordinator-review-panel p { @apply text-sm; }
+.coordinator-review-panel strong { @apply text-2xl font-bold text-blue-800; }
+.coordinator-review-panel span { @apply text-[11px] text-slate-500; }
+.coordinator-review-panel button { @apply mt-1 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-900 hover:bg-blue-100; }
+.coordinator-overview-aside .faculty-card { @apply min-h-0 overflow-hidden rounded-xl shadow-sm; }
+.coordinator-overview-aside [aria-label="Recent activity updates"] { @apply max-h-[24dvh]; }
+.coordinator-overview-notice,
+.coordinator-empty { @apply text-[11px] text-slate-500; }
+@media (min-width: 901px) {
+    .coordinator-overview-view { @apply h-dvh; }
+    .coordinator-overview-view > .faculty-header,
+    .coordinator-overview-view > .campus-banner,
+    .coordinator-overview-view > .faculty-footer { @apply shrink-0; }
+    .coordinator-overview-view .faculty-content,
+    .coordinator-overview-view .role-page-stack,
+    .coordinator-overview-view .role-page-card,
+    .coordinator-overview-view .role-page-body { @apply flex min-h-0 flex-1 flex-col; }
+    .coordinator-overview-view .role-page-stack { @apply pb-0; }
+    .coordinator-overview-view .role-page-card > h2,
+    .coordinator-overview-view .faculty-toolbar,
+    .coordinator-overview-view .role-workspace-help { @apply shrink-0; }
+    .coordinator-overview-view .role-page-body { @apply p-3; }
+    .coordinator-overview { @apply flex-1; }
+    .coordinator-overview > :not(.coordinator-overview-grid) { @apply shrink-0; }
+    .coordinator-overview-grid { @apply flex-1; }
+    .coordinator-work-list { @apply max-h-none flex-1; }
+    .coordinator-overview-aside { @apply grid-rows-[auto_minmax(0,1fr)]; }
+    .coordinator-overview-aside .faculty-card { @apply flex flex-col; }
+    .coordinator-overview-aside [aria-label="Recent activity updates"] { @apply min-h-0 max-h-none flex-1; }
+}
+@media (max-width: 900px) {
+    .coordinator-portal .faculty-toolbar > .faculty-demo-label { @apply hidden; }
+    .coordinator-portal .faculty-toolbar nav > button > .portal-icon { @apply hidden; }
+    .coordinator-overview-grid { @apply grid-cols-1; }
+    .coordinator-overview-aside { @apply grid-cols-2 items-start; }
+}
+@media (max-width: 600px) {
+    .coordinator-metrics { @apply grid-cols-2 gap-2; }
+    .coordinator-overview-aside { @apply grid-cols-1; }
+    .coordinator-portal .faculty-toolbar nav > button,
+    .coordinator-portal .coordinator-more > summary { @apply px-1 text-[10px]; }
+    .coordinator-overview-toolbar > div { @apply w-full; }
+}
+
+/* Keep the dashboard heading compact so the work panels have more room. */
+.coordinator-overview-view .role-page-stack { @apply relative; }
+.coordinator-overview-view .role-page-card > h2 { @apply pr-4; }
+.coordinator-overview-view .role-workspace-help { @apply absolute right-3 top-1 z-30 border-0 bg-transparent px-2 py-1 text-[11px] text-blue-100; }
+.coordinator-overview-view .role-workspace-help[open] { @apply w-80 rounded-xl border border-slate-200 bg-white p-3 text-slate-800 shadow-lg; }
+@media (min-width: 901px) and (max-height: 820px) {
+    .coordinator-overview-view .faculty-header { @apply py-2; }
+    .coordinator-overview-view .campus-banner { @apply !min-h-[80px]; }
+    .coordinator-overview-view .campus-banner-content { @apply !py-1.5; }
+    .coordinator-overview-view .faculty-footer { @apply py-2; }
+    .coordinator-overview-view .faculty-toolbar { @apply py-1; }
+    .coordinator-overview { @apply gap-2; }
+    .coordinator-metric { @apply gap-2 py-2; }
+    .coordinator-metric-icon { @apply size-8; }
+    .coordinator-metric strong { @apply text-xl; }
+    .coordinator-overview-notice { @apply text-[10px]; }
+}
+@media (max-width: 600px) {
+    .coordinator-overview-view .role-page-card > h2 { @apply pr-4; }
+    .coordinator-overview-view .role-workspace-help { @apply static text-slate-600; }
+    .coordinator-overview-view .role-workspace-help[open] { @apply w-full; }
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+    .coordinator-review-panel > div { @apply grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1 px-3 py-2; }
+    .coordinator-review-panel strong { @apply text-xl; }
+    .coordinator-review-panel > div > span { @apply text-right text-[10px]; }
+    .coordinator-review-panel button { @apply col-span-full mt-0 py-1; }
+    .coordinator-overview-aside [aria-label="Recent activity updates"] { @apply min-h-[64px]; }
+    .coordinator-overview-aside .faculty-card-heading { @apply py-1.5; }
+}
+
+/* Calendar shares the right column; activity expands below the work list. */
+.coordinator-overview-main { @apply flex min-h-0 flex-col gap-2; }
+.coordinator-overview-main .coordinator-work-panel { @apply flex-1; }
+.coordinator-overview .faculty-calendar-card { @apply min-h-0 overflow-hidden rounded-xl shadow-sm; }
+.coordinator-overview .faculty-calendar-card > h2 { @apply flex items-center gap-2 border-0 bg-[#1e3a5f] px-3 py-2 text-sm text-white; }
+.coordinator-overview .faculty-calendar-card > h2::before { @apply hidden; }
+.coordinator-overview .faculty-calendar-card > h2 .portal-icon { @apply !bg-sky-300; }
+.coordinator-overview .faculty-calendar-panel { @apply h-[200px] max-h-[200px] flex-none; }
+.coordinator-overview .faculty-calendar-footer { @apply bg-white; }
+.coordinator-activity { @apply shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm; }
+.coordinator-activity > summary { @apply flex cursor-pointer list-none items-center gap-2 bg-[#1e3a5f] px-3 py-2 text-xs font-semibold text-white; }
+.coordinator-activity > summary::-webkit-details-marker { display: none; }
+.coordinator-activity > summary .portal-icon:first-child { @apply !bg-teal-300; }
+.coordinator-activity > summary .portal-icon:last-child { @apply ml-auto; }
+.coordinator-activity[open] > summary .portal-icon:last-child { @apply rotate-180; }
+.coordinator-activity .faculty-card-heading { @apply hidden; }
+.coordinator-activity [aria-label="Recent activity updates"] { @apply max-h-28 overflow-y-auto; }
+.coordinator-overview-aside { @apply grid-rows-[auto_auto]; }
+@media (min-width: 901px) and (max-height: 820px) {
+    .coordinator-overview .faculty-calendar-panel { @apply h-[146px] max-h-[146px]; }
+    .coordinator-overview .faculty-calendar { @apply py-1; }
+    .coordinator-overview .faculty-calendar-month { @apply pb-0 text-xs; }
+    .coordinator-overview .faculty-calendar-month button { @apply size-5; }
+    .coordinator-overview .faculty-calendar th { @apply h-3 text-[9px]; }
+    .coordinator-overview .faculty-calendar td button { @apply size-4 text-[10px]; }
+    .coordinator-overview .faculty-calendar-legend { @apply pt-0 text-[9px]; }
+    .coordinator-overview .faculty-calendar-footer [role="tab"] { @apply py-1; }
+    .coordinator-activity [aria-label="Recent activity updates"] { @apply max-h-24; }
+    .coordinator-review-panel > header { @apply py-1.5; }
+    .coordinator-review-panel > div { @apply py-1.5; }
+}
+
+.coordinator-review-shortcut { @apply flex items-center gap-2 rounded-lg border border-violet-200 bg-violet-50 px-3 py-2 text-left text-xs text-violet-950; }
+.coordinator-review-shortcut > .portal-icon { @apply !bg-violet-600; }
+.coordinator-review-shortcut > span:last-child { @apply ml-auto text-[11px] font-semibold; }
+.coordinator-overview-aside { @apply gap-2; }
+@media (min-width: 901px) and (max-height: 820px) {
+    .coordinator-overview .faculty-calendar-panel { @apply h-[138px] max-h-[138px]; }
+    .coordinator-review-shortcut { @apply py-1.5; }
+}
+.coordinator-workspace-switch { @apply inline-flex items-center gap-2; }
+
+/* Freed toolbar space keeps more core Coordinator pages directly visible. */
+.coordinator-portal .faculty-toolbar nav { @apply grid-cols-8; }
+.coordinator-nav-short { @apply hidden; }
+@media (max-width: 480px) {
+    .coordinator-nav-full { @apply hidden; }
+    .coordinator-nav-short { @apply inline; }
+    .coordinator-portal .faculty-toolbar nav > button,
+    .coordinator-portal .coordinator-more > summary { @apply gap-0.5 px-0.5 text-[9px]; }
+    .coordinator-portal .coordinator-more > summary .portal-icon { @apply hidden; }
+}
+
+/* Summary cards and per-task actions open matching records, not generic lists. */
+button.coordinator-metric { @apply text-left transition-shadow hover:border-blue-300 hover:shadow-md; }
+.coordinator-metric-label { @apply mt-1 block text-xs text-slate-600; }
+.coordinator-program-checks { @apply flex shrink-0 flex-wrap gap-2; }
+.coordinator-program-checks button { @apply inline-flex items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50/50 px-2 py-1 text-[11px] text-blue-900 hover:bg-blue-100; }
+.coordinator-program-checks button:first-child .portal-icon { @apply !bg-amber-600; }
+.coordinator-program-checks button:nth-child(2) .portal-icon { @apply !bg-violet-600; }
+.coordinator-program-checks button > span { @apply text-[10px] text-slate-500; }
+.coordinator-task-actions { @apply col-span-full flex flex-wrap gap-1.5 pt-1; }
+.coordinator-task-actions > button { @apply rounded-md px-2 py-1 text-[10px]; }
+.coordinator-task-actions > button:not(:disabled) { @apply bg-blue-800 font-semibold text-white hover:bg-blue-900; }
+.coordinator-work-list time.coordinator-overdue-date { @apply text-red-700; }
+
+/* Switching calendar content must not resize the enclosing dashboard card. */
+.coordinator-overview-view .role-page-stack { @apply items-stretch; }
+.coordinator-overview-view .role-page-card,
+.coordinator-overview-view .role-page-body,
+.coordinator-overview { @apply w-full min-w-0; }
+.coordinator-overview-aside,
+.coordinator-overview .faculty-calendar-card { @apply min-w-0 w-full; }
+
+/* Review summary is already a link; keep the calendar footer clear of overlapping rows. */
+.coordinator-overview-aside { @apply content-start grid-rows-[max-content]; }
+@media (min-width: 901px) and (max-height: 820px) {
+    .coordinator-overview .faculty-calendar-panel { @apply h-[130px] max-h-[130px]; }
+}
+
+/* Saved schedules and assessment tasks share a styled list with contextual details. */
+.coordinator-schedules { @apply flex min-h-0 flex-col gap-3; }
+.coordinator-schedules-toolbar { @apply flex shrink-0 flex-wrap items-center justify-between gap-2; }
+.coordinator-schedules-toolbar label { @apply flex items-center gap-2 text-xs font-medium; }
+.coordinator-schedules-toolbar select { @apply rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs; }
+.coordinator-schedules-toolbar > div { @apply flex gap-2; }
+.coordinator-schedules-toolbar button { @apply inline-flex items-center gap-2 rounded-lg border border-blue-800 bg-blue-800 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-900; }
+.coordinator-schedules-toolbar button:first-child { @apply border-blue-200 bg-blue-50 text-blue-900 hover:bg-blue-100; }
+.coordinator-schedules .coordinator-metric[aria-pressed="true"] { @apply border-blue-500 ring-1 ring-blue-200; }
+.coordinator-schedules-filters { @apply flex shrink-0 flex-wrap items-center gap-2 rounded-xl border border-blue-100 bg-blue-50/40 p-2; }
+.coordinator-schedules-filters > div { @apply flex-1 gap-2 border-0 bg-transparent p-0; }
+.coordinator-schedules-filters > div label { @apply flex items-center gap-2 text-xs; }
+.coordinator-schedules-filters select { @apply rounded-lg border-blue-200 py-1.5 text-xs; }
+.coordinator-schedules-filters .coordinator-work-search { @apply m-0 min-w-48 max-w-md flex-1 bg-white; }
+.coordinator-schedules-layout { @apply grid min-h-0 grid-cols-[minmax(0,1.8fr)_minmax(16rem,1fr)] gap-3; }
+.coordinator-schedules-list,
+.coordinator-schedule-details { @apply flex min-h-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm; }
+.coordinator-schedules-layout header { @apply flex shrink-0 items-center justify-between gap-2 bg-[#1e3a5f] px-3 py-2.5 text-white; }
+.coordinator-schedules-layout header h3 { @apply flex items-center gap-2 text-sm font-semibold; }
+.coordinator-schedules-list header .portal-icon { @apply !bg-sky-300; }
+.coordinator-schedule-details header .portal-icon { @apply !bg-violet-300; }
+.coordinator-schedules-layout header > span { @apply text-[11px] text-blue-100; }
+.coordinator-schedules-scroll { @apply max-h-[45dvh] overflow-auto [scrollbar-gutter:stable]; }
+.coordinator-schedules-scroll table { @apply w-full min-w-[36rem] text-left text-xs; }
+.coordinator-schedules-scroll thead { @apply sticky top-0 z-10 bg-blue-50; }
+.coordinator-schedules-scroll th,
+.coordinator-schedules-scroll td { @apply px-3 py-2.5; }
+.coordinator-schedules-scroll tbody th { @apply text-left font-normal; }
+.coordinator-schedules-scroll tbody th > strong { @apply mt-1 block text-xs font-semibold; }
+.coordinator-schedules-scroll tbody th > span:last-child { @apply mt-1 block text-[10px] text-slate-500; }
+.coordinator-record-kind { @apply inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold; }
+.coordinator-kind-task { @apply bg-blue-100 text-blue-900; }
+.coordinator-kind-schedule { @apply bg-violet-100 text-violet-900; }
+.coordinator-schedules-scroll tbody tr { @apply border-t border-slate-200; }
+.coordinator-schedules-scroll tbody tr:nth-child(even) { @apply bg-slate-50; }
+.coordinator-schedules-scroll tbody tr.is-selected { @apply bg-blue-50; }
+.coordinator-schedules-scroll time { @apply mt-1 block whitespace-nowrap text-[10px] text-slate-500; }
+.coordinator-schedule-status { @apply inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize; }
+.coordinator-schedule-status.is-complete { @apply bg-teal-100 text-teal-900; }
+.coordinator-schedule-status.is-pending { @apply bg-amber-100 text-amber-900; }
+.coordinator-schedule-status.is-schedule { @apply bg-violet-100 text-violet-900; }
+.coordinator-schedules-scroll td > button { @apply rounded-lg bg-blue-800 px-2 py-1.5 text-[11px] font-semibold text-white hover:bg-blue-900; }
+.coordinator-schedule-details > div { @apply max-h-[45dvh] space-y-3 overflow-y-auto p-3 text-xs; }
+.coordinator-schedule-details h4 { @apply text-sm font-semibold; }
+.coordinator-schedule-details dl { @apply divide-y divide-slate-200; }
+.coordinator-schedule-details dl > div { @apply flex flex-wrap justify-between gap-1 py-2; }
+.coordinator-schedule-details dt { @apply text-slate-500; }
+.coordinator-schedule-details dd { @apply font-medium; }
+.coordinator-work-detail { @apply rounded-lg bg-blue-50 px-2 py-1.5; }
+.coordinator-schedule-note { @apply text-[10px] text-slate-500; }
+.coordinator-schedule-filter-note { @apply flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-lg bg-blue-50 px-3 py-1 text-[11px]; }
+.coordinator-schedule-filter-note button { @apply font-semibold text-blue-800 underline; }
+@media (min-width: 901px) {
+    .coordinator-portal:has(.coordinator-schedules) { @apply h-dvh; }
+    .coordinator-portal:has(.coordinator-schedules) > .faculty-header,
+    .coordinator-portal:has(.coordinator-schedules) > .campus-banner,
+    .coordinator-portal:has(.coordinator-schedules) > .faculty-footer { @apply shrink-0; }
+    .coordinator-portal:has(.coordinator-schedules) .faculty-content,
+    .coordinator-portal:has(.coordinator-schedules) .role-page-stack,
+    .coordinator-portal:has(.coordinator-schedules) .role-page-card,
+    .coordinator-portal:has(.coordinator-schedules) .role-page-body { @apply flex min-h-0 flex-1 flex-col; }
+    .coordinator-portal:has(.coordinator-schedules) .role-page-stack { @apply items-stretch pb-0; }
+    .coordinator-portal:has(.coordinator-schedules) .role-page-card { @apply w-full; }
+    .coordinator-portal:has(.coordinator-schedules) .role-page-body { @apply p-3; }
+    .coordinator-schedules,
+    .coordinator-schedules-layout { @apply flex-1; }
+    .coordinator-schedules > :not(.coordinator-schedules-layout) { @apply shrink-0; }
+    .coordinator-schedules-scroll,
+    .coordinator-schedule-details > div { @apply min-h-0 max-h-none flex-1; }
+    .coordinator-portal:has(.coordinator-schedules) .faculty-toolbar { @apply shrink-0 py-1; }
+}
+@media (max-width: 900px) {
+    .coordinator-schedules-layout { @apply grid-cols-1; }
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+    .coordinator-portal:has(.coordinator-schedules) .faculty-header { @apply py-2; }
+    .coordinator-portal:has(.coordinator-schedules) .campus-banner { @apply !min-h-[80px]; }
+    .coordinator-portal:has(.coordinator-schedules) .campus-banner-content { @apply !py-1.5; }
+    .coordinator-portal:has(.coordinator-schedules) .campus-banner h1 { @apply !my-0.5 !text-[22px]; }
+    .coordinator-portal:has(.coordinator-schedules) .faculty-footer { @apply py-2; }
+    .coordinator-schedules { @apply gap-2; }
+    .coordinator-schedules .coordinator-metric { @apply gap-2 py-2; }
+    .coordinator-schedules .coordinator-metric strong { @apply text-xl; }
+    .coordinator-schedules .coordinator-metric-icon { @apply size-8; }
+    .coordinator-schedules .coordinator-ring { @apply size-10; }
+    .coordinator-schedules-toolbar button,
+    .coordinator-schedules-toolbar select { @apply py-1.5; }
+}
+
+/* Assessment progress shares the work browser with status-specific colors and report context. */
+.coordinator-schedule-status.is-ready { @apply bg-blue-100 text-blue-900; }
+.coordinator-schedule-status.is-revision { @apply bg-violet-100 text-violet-900; }
+.coordinator-assessment-progress .coordinator-schedules-list header .portal-icon { @apply !bg-teal-300; }
+.coordinator-report-history { @apply space-y-1 rounded-lg border border-blue-100 bg-blue-50/50 p-3; }
+.coordinator-report-history h5 { @apply text-xs font-semibold text-blue-950; }
+.coordinator-report-history p { @apply text-[11px] text-slate-600; }
+
+/* Coordinator review feedback is read-only, with management actions clearly pending. */
+.coordinator-peer-reviews .coordinator-schedules-list header .portal-icon { @apply !bg-violet-300; }
+.coordinator-review-feedback { @apply space-y-2 rounded-lg border border-teal-200 bg-teal-50 p-3; }
+.coordinator-review-feedback h5,
+.coordinator-review-documents h5 { @apply text-xs font-semibold text-slate-900; }
+.coordinator-review-feedback p { @apply whitespace-pre-wrap text-xs text-slate-700; }
+.coordinator-review-documents { @apply space-y-2 rounded-lg border border-blue-100 bg-blue-50/50 p-3; }
+.coordinator-review-documents > p { @apply break-all text-[11px] text-slate-500; }
+.coordinator-peer-reviews .coordinator-schedules-toolbar > div > button:disabled { @apply cursor-not-allowed border-slate-200 bg-slate-50 text-slate-500; }
+
+/* Outcome definitions and saved rubric links are separate from attainment decisions. */
+.coordinator-outcome-scope { @apply flex flex-wrap items-center gap-2; }
+.coordinator-outcomes .coordinator-schedules-toolbar > .coordinator-outcome-scope { @apply text-slate-700; }
+.coordinator-outcomes .coordinator-outcome-scope select { @apply max-w-[13rem]; }
+.coordinator-outcomes .coordinator-schedules-toolbar button:disabled { @apply cursor-not-allowed border-slate-200 bg-slate-50 text-slate-500; }
+.coordinator-outcomes .coordinator-schedules-list header .portal-icon { @apply !bg-teal-300; }
+.coordinator-outcome-course-list { @apply mt-1 block text-[10px] text-slate-500; }
+.coordinator-outcome-definition { @apply space-y-2 rounded-lg border border-teal-100 bg-teal-50/50 p-3; }
+.coordinator-outcome-definition h5 { @apply text-xs font-semibold text-teal-950; }
+.coordinator-pi-assessment { @apply space-y-1 rounded-lg border border-slate-200 bg-white p-2.5; }
+.coordinator-pi-assessment h6 { @apply text-xs font-semibold; }
+.coordinator-pi-assessment p { @apply text-[11px] text-slate-600; }
+.coordinator-pi-assessment button { @apply mt-1 rounded-md bg-blue-800 px-2 py-1.5 text-[11px] font-semibold text-white hover:bg-blue-900; }
+
+/* The archive keeps one record list and launches available PDFs in full browser tabs. */
+.coordinator-archive .coordinator-schedules-list header .portal-icon { @apply !bg-sky-300; }
+.coordinator-archive .coordinator-schedules-toolbar button:disabled { @apply cursor-not-allowed border-slate-200 bg-slate-50 text-slate-500; }
+.coordinator-archive-list { @apply px-3; }
+.coordinator-archive-list > li { @apply flex items-center justify-between gap-3 border-b border-slate-200 py-3; }
+.coordinator-archive-list > li > div:first-child { @apply min-w-0 flex-1; }
+.coordinator-archive-list > li.is-selected { @apply bg-blue-50; }
+.coordinator-archive-list h4 { @apply text-xs font-semibold text-blue-950; }
+.coordinator-archive-list p { @apply mt-1 text-[11px] text-slate-600; }
+.coordinator-archive-list .coordinator-record-kind,
+.coordinator-archive-list .coordinator-schedule-status { @apply mr-1 mt-1; }
+.coordinator-archive-filename { @apply break-all text-[10px] text-slate-500; }
+.coordinator-archive-actions { @apply flex max-w-44 shrink-0 flex-wrap items-center gap-1.5; }
+.coordinator-archive-actions > button:not(:disabled),
+.coordinator-archive-actions > a { @apply inline-flex rounded-lg border border-blue-800 bg-blue-800 px-2 py-1.5 text-[11px] font-semibold text-white hover:bg-blue-900; }
+.coordinator-archive-actions > a.coordinator-archive-download { @apply border-blue-200 bg-white text-blue-900 hover:bg-blue-50; }
+.coordinator-archive-actions > span { @apply text-[10px] text-slate-500; }
+.coordinator-archive .coordinator-schedule-details .coordinator-archive-actions { @apply max-w-none; }
+@media (max-width: 600px) {
+    .coordinator-archive-list > li { @apply flex-col items-start; }
+    .coordinator-archive-actions { @apply max-w-none; }
+}
+
+/* Distinguish archive metadata, linked materials, peer feedback and release state. */
+.coordinator-archive-detail-block { @apply space-y-2 rounded-lg border border-slate-200 bg-white p-3; }
+.coordinator-archive-detail-block h5 { @apply flex items-center gap-2 text-xs font-semibold text-blue-950; }
+.coordinator-archive-detail-block h5 .portal-icon { @apply !bg-blue-700; }
+.coordinator-archive-detail-block p { @apply text-[11px] text-slate-600; }
+.coordinator-archive-detail-block dl { @apply text-[11px]; }
+.coordinator-archive-detail-block dd { @apply min-w-0 max-w-full break-words text-right; }
+.coordinator-archive-review { @apply space-y-1 rounded-lg bg-teal-50 p-2; }
+.coordinator-archive-review strong { @apply text-[11px] font-semibold; }
+.coordinator-archive-review p:last-child { @apply whitespace-pre-wrap; }
+
+/* Improvement plans and actual follow-up findings remain distinct. */
+.coordinator-improvement .coordinator-schedules-list header .portal-icon { @apply !bg-amber-300; }
+.coordinator-improvement .coordinator-schedules-toolbar button:disabled { @apply cursor-not-allowed border-slate-200 bg-slate-50 text-slate-500; }
+.coordinator-improvement-source { @apply space-y-2 rounded-lg border border-blue-100 bg-blue-50/50 p-3; }
+.coordinator-improvement-followup { @apply space-y-2 rounded-lg border border-violet-100 bg-violet-50/50 p-3; }
+.coordinator-improvement-source h5,
+.coordinator-improvement-followup h5 { @apply text-xs font-semibold text-slate-900; }
+.coordinator-improvement-source p,
+.coordinator-improvement-followup > p { @apply text-[11px] text-slate-600; }
+.coordinator-followup-due { @apply mt-1 inline-block rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-700; }
+
+/* Activity dates are a dedicated column; sources distinguish saved and preview updates. */
+.coordinator-metric-teal .coordinator-metric-icon { @apply bg-teal-100 text-teal-800; }
+.coordinator-activity-refresh { @apply inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-900 hover:bg-blue-100; }
+.coordinator-activity-filters { @apply flex shrink-0 flex-wrap items-end gap-2 rounded-xl border border-blue-100 bg-blue-50/40 p-2; }
+.coordinator-activity-filters label { @apply grid gap-1 text-[11px] font-medium; }
+.coordinator-activity-filters input,
+.coordinator-activity-filters select { @apply min-w-0 rounded-lg border border-blue-200 bg-white px-2 py-1.5 text-xs; }
+.coordinator-activity-filters .coordinator-activity-search { @apply min-w-40 flex-1; }
+.coordinator-activity-filters > button { @apply rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-medium text-blue-900; }
+.coordinator-activity-page .coordinator-schedules-list header .portal-icon { @apply !bg-teal-300; }
+.coordinator-activity-date { @apply whitespace-nowrap; }
+.coordinator-activity-page .coordinator-activity-date time { @apply m-0 text-slate-800; }
+.coordinator-activity-date strong { @apply text-[11px] font-semibold; }
+.coordinator-activity-date span { @apply mt-1 block text-[10px] text-slate-500; }
+.coordinator-event-source { @apply mt-1 block rounded-md px-1.5 py-0.5 text-[9px]; }
+.coordinator-event-shared_mock { @apply bg-violet-50 text-violet-800; }
+.coordinator-event-saved_demo { @apply bg-teal-50 text-teal-800; }
+.coordinator-event-browser_demo { @apply bg-amber-50 text-amber-800; }
+.coordinator-activity-record-id { @apply break-all text-[10px]; }
+@media (max-width: 600px) {
+    .coordinator-activity-filters > label { @apply min-w-0 flex-1; }
+    .coordinator-activity-filters .coordinator-activity-search { @apply min-w-full; }
+}
+
+/* Supporting documents, PDF samples and planning forms share the dashboard theme. */
+.coordinator-page-notice { @apply rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-xs text-slate-700; }
+.coordinator-planning-page, .coordinator-pdf-samples { @apply flex min-w-0 flex-col gap-3; }
+.coordinator-planning-layout { @apply grid min-w-0 items-start gap-4 lg:grid-cols-2; }
+.coordinator-planning-layout > section, .coordinator-pdf-list { @apply min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm; }
+.coordinator-planning-heading { @apply m-0 flex items-center gap-2 px-4 py-3 text-sm font-semibold text-white; background: #1e3a5f; }
+.coordinator-planning-heading .portal-icon { @apply bg-sky-300; }
+.coordinator-planning-heading > span { @apply ml-auto text-xs; }
+.coordinator-planning-layout form { @apply gap-3; }
+.coordinator-planning-layout input:focus-visible, .coordinator-planning-layout select:focus-visible { @apply outline-2 outline-offset-2 outline-blue-600; }
+.coordinator-planning-layout article { @apply border-l-4 border-l-teal-500 bg-slate-50; }
+.coordinator-planning-layout button[type="submit"] { @apply rounded-lg bg-blue-800 shadow-sm hover:bg-blue-900 disabled:opacity-50; }
+.coordinator-document-categories { @apply min-h-0 overflow-y-auto p-3; max-height: 52dvh; }
+.coordinator-document-categories > button { @apply mb-2 flex w-full items-start gap-3 rounded-lg border border-slate-200 bg-white p-4 text-left; }
+.coordinator-document-categories > button[aria-pressed="true"] { @apply border-blue-600 bg-blue-50; }
+.coordinator-document-categories > button > .portal-icon { @apply mt-1 bg-teal-600; }
+.coordinator-document-categories strong, .coordinator-document-categories span span, .coordinator-document-categories small { @apply block; }
+.coordinator-document-categories strong { @apply text-sm text-blue-950; }
+.coordinator-document-categories span span { @apply mt-1 text-xs text-slate-600; }
+.coordinator-document-categories small { @apply mt-2 text-xs text-amber-800; }
+.coordinator-pdf-list > div { @apply overflow-y-auto; max-height: 45dvh; }
+.coordinator-pdf-list ul { @apply m-0 list-none p-3; }
+.coordinator-pdf-list li { @apply mb-2 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3; }
+.coordinator-pdf-list h4 { @apply text-sm font-semibold text-blue-950; }
+.coordinator-pdf-list p { @apply mt-1 text-xs text-slate-600; }
+.coordinator-pdf-actions { @apply flex flex-wrap gap-2 text-xs; }
+.coordinator-pdf-actions a { @apply rounded-md border border-blue-200 bg-white px-3 py-2 font-semibold text-blue-800 hover:bg-blue-50; }
+.coordinator-pdf-actions a:first-child { @apply border-blue-800 bg-blue-800 text-white hover:bg-blue-900; }
+@media (min-width: 901px) {
+ .coordinator-documents .coordinator-document-categories { @apply flex-1; max-height: none; }
+}

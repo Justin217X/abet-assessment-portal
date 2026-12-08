@@ -8,8 +8,12 @@
  * !!! Production permissions and notifications are not connected yet. [SD]
  *
  * !!! TODO: replace demo saving with authenticated production saving. [SD]
+ *
+ * The form and saved-record list use the shared Coordinator styles.
+ * Styling does not change the existing demo save request.
  */
 
+import { PortalIcon } from "./PortalIcon"
 import { useEffect, useState } from "react"
 import type { FormEvent } from "react"
 import { loadPortalData } from "../api/portalData"
@@ -31,7 +35,7 @@ export function CoordinatorPlanningPage({ kind }: { kind: "schedule" | "assignme
     const [due, setDue] = useState("")
 
     // Load shared planning options from Django.
-    // Cancel the request of the user leaves this page.
+    // Cancel the request if the user leaves this page.
     useEffect(() => {
         const controller = new AbortController()
         loadPortalData(controller.signal).then(setData).catch((reason: unknown) => {
@@ -48,11 +52,11 @@ export function CoordinatorPlanningPage({ kind }: { kind: "schedule" | "assignme
     const selectedCourse = courses.find((course) => course.id === courseId) ?? courses[0]
     const selectedIndicator = source.indicators.find((indicator) => indicator.id === indicatorId) ?? source.indicators[0]
 
-    // List each saved assignment version once for the selected course, even when several assessment task reference that version.
+    // List each saved assignment version once for the selected course, even when several assessment tasks reference that version.
     const assignmentOptions = source.assessments.filter((row, index, rows) => row.course_id === selectedCourse?.id && rows.findIndex((item) => item.assignment_version_id === row.assignment_version_id && item.course_id === row.course_id) === index)
     const selectedAssignment = assignmentOptions.find((row) => row.assignment_version_id === assignmentVersionId) ?? assignmentOptions[0]
 
-    // Show task created through the demo planning form.
+    // Show tasks created through the demo planning form.
     const saved = source.assessments.filter((row) => row.id.startsWith("demo-assignment-"))
 
     // !!! TODO (production): Replace the development route with authenticated Coordinator APIs. [SD]
@@ -71,10 +75,10 @@ export function CoordinatorPlanningPage({ kind }: { kind: "schedule" | "assignme
     // Reuse the same Tailwind styling across form inputs and dropdowns
     const field = "mt-1 w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2"
 
-    return <div className="space-y-4">
+    return <div className="coordinator-planning-page">
         <p className="rounded-lg bg-amber-50 p-3 text-sm">Demo planning · Saves are stored in your local Django database and shared across the demo views on this server. Production permissions and notifications remain pending.</p>
-        <div className="grid items-start gap-4 xl:grid-cols-[minmax(20rem,1fr)_minmax(0,1.3fr)]">
-            <section className="overflow-hidden rounded-lg border border-blue-200"><h3 className="bg-blue-50 px-4 py-3 font-semibold">{kind === "schedule" ? "Create assessment schedule" : "Assign work to faculty"}</h3>
+        <div className="coordinator-planning-layout">
+            <section className="overflow-hidden rounded-lg border border-blue-200"><h3 className="coordinator-planning-heading"><PortalIcon name={kind === "schedule" ? "calendar-days" : "clipboard-list"} />{kind === "schedule" ? "Create assessment schedule" : "Assign work to faculty"}</h3>
                 <form onSubmit={save} className="grid gap-3 p-4">
                     <label className="text-sm font-medium">{kind === "schedule" ? "Schedule name" : "Assessment task"}<input name="title" required maxLength={255} value={title} onChange={(event) => setTitle(event.target.value)} placeholder={kind === "schedule" ? "Spring assessment collection" : "Prepare the final instrument report"} className={field} /></label>
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -88,11 +92,11 @@ export function CoordinatorPlanningPage({ kind }: { kind: "schedule" | "assignme
                         <div className="grid gap-3 sm:grid-cols-2"><label className="text-sm font-medium">Faculty member<select className={field} value={facultyId} onChange={(event) => setFacultyId(event.target.value)}>{source.users.filter((row) => row.roles.includes("faculty")).map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>
                         <label className="text-sm font-medium">Performance indicator<select className={field} value={selectedIndicator?.id ?? ""} onChange={(event) => setIndicatorId(event.target.value)}>{source.indicators.map((row) => <option key={row.id} value={row.id}>PI {row.code}</option>)}</select></label></div>
                     </>}
-                    <button type="submit" disabled={saving} className="disabled:opacity-60 justify-self-start rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white">{kind === "schedule" ? "Save demo schedule" : "Save demo assignment"}</button>
+                    <button type="submit" disabled={saving} className="justify-self-start rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white">{kind === "schedule" ? "Save demo schedule" : "Save demo assignment"}</button>
                     <p role="status" className="text-sm">{message}</p>
                 </form>
             </section>
-            <section className="overflow-hidden rounded-lg border border-teal-200"><h3 className="bg-teal-50 px-4 py-3 font-semibold">{kind === "schedule" ? "Assessment schedules" : "Work saved in Django"}</h3>
+            <section className="overflow-hidden rounded-lg border border-teal-200"><h3 className="coordinator-planning-heading"><PortalIcon name="archive" />{kind === "schedule" ? "Assessment schedules" : "Work saved in Django"}</h3>
                 <div role="region" aria-label="Saved planning records" tabIndex={0} className="max-h-[46dvh] space-y-3 overflow-y-auto p-4">
                     {kind === "assignment" && saved.map((plan) => <article key={plan.id} className="rounded-md border border-slate-200 p-3"><h4 className="font-semibold">{plan.task_title}</h4><p className="text-sm">{source.semesters.find((row) => row.id === plan.semester_id)?.label} · Due {plan.due_on}</p><p className="text-sm">{source.courses.find((row) => row.id === plan.course_id)?.course_code} · {source.users.find((row) => row.id === plan.faculty_id)?.name} · {plan.status}</p><p className="text-xs">Saved in local Django database</p></article>)}
                     {kind === "schedule" && source.schedules.map((row) => <article key={row.id} className="rounded-md border border-slate-200 p-3"><h4 className="font-semibold">{row.title}</h4><p className="text-sm">{source.semesters.find((term) => term.id === row.semester_id)?.label} · {row.program_id} · Due {row.due_on}</p><p className="text-xs text-slate-600">Shared demo schedule</p></article>)}
