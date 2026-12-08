@@ -22,12 +22,12 @@ class ReportDataTests(SimpleTestCase):
 
         self.assertEqual(
             data['assignment_title'],
-            'Demo Programming Assignment',
+            'Final Project Submission',
         )
         self.assertEqual(data['course']['id'], 101)
-        self.assertEqual(data['total_points'], 20)
+        self.assertEqual(data['total_points'], 8)
         self.assertEqual(len(data['criteria']), 1)
-        self.assertEqual(len(data['criteria'][0]['ratings']), 4)
+        self.assertEqual(len(data['criteria'][0]['ratings']), 5)
 
     def test_pi_data(self):
         """RPT-02: Load PI Report data."""
@@ -35,7 +35,7 @@ class ReportDataTests(SimpleTestCase):
 
         self.assertEqual(
             data['performance_indicator']['code'],
-            '6.a',
+            '5.a',
         )
         self.assertEqual(data['statistics']['total_students'], 30)
         self.assertTrue(data['instructor_comments'])
@@ -71,7 +71,7 @@ class PICalculationTests(SimpleTestCase):
             for level in self.statistics['distribution']
         ]
 
-        self.assertEqual(counts, [2, 4, 9, 15])
+        self.assertEqual(counts, [0, 0, 6, 24])
 
     def test_percentages(self):
         """RPT-05: Calculate performance level percentages."""
@@ -80,7 +80,7 @@ class PICalculationTests(SimpleTestCase):
             for level in self.statistics['distribution']
         ]
 
-        expected = [6.67, 13.33, 30.00, 50.00]
+        expected = [0.0, 0.0, 20.0, 80.0]
 
         # Compare rounded values to avoid floating-point differences. [JH]
         for actual, target in zip(percentages, expected):
@@ -90,13 +90,13 @@ class PICalculationTests(SimpleTestCase):
 
     def test_score_statistics(self):
         """RPT-06: Calculate minimum, maximum, median, and mean."""
-        self.assertEqual(self.statistics['min_score'], 5)
-        self.assertEqual(self.statistics['max_score'], 20)
-        self.assertEqual(self.statistics['median_score'], 17.5)
+        self.assertEqual(self.statistics['min_score'], 6)
+        self.assertEqual(self.statistics['max_score'], 8)
+        self.assertEqual(self.statistics['median_score'], 8)
 
         self.assertAlmostEqual(
             self.statistics['mean_score'],
-            16.17,
+            7.6,
             places=2,
         )
 
@@ -108,9 +108,21 @@ class PICalculationTests(SimpleTestCase):
         )
         self.assertAlmostEqual(
             self.statistics['mean_level'],
-            3.23,
+            3.8,
             places=2,
         )
+
+    def test_zero_point_no_marks_counts_in_beginning(self):
+        # A graded zero is included; missing work is still excluded.
+        submission = dict(self.submissions[0])
+        submission['rubric_assessment'] = {
+            self.criterion['id']: {'points': 0, 'rating_id': 'rat5'}
+        }
+        result = calculate_pi_statistics(self.criterion, [submission])
+        self.assertEqual(result['total_students'], 1)
+        self.assertEqual(result['min_score'], 0)
+        self.assertEqual(result['distribution'][0]['student_count'], 1)
+        self.assertEqual(result['distribution'][0]['max_score'], 2)
 
     def test_empty_submissions(self):
         """RPT-08: Handle an assignment with no submissions."""
@@ -250,7 +262,7 @@ class ReportAPITests(SimpleTestCase):
         self.assertEqual(data['statistics']['total_students'], 30)
         self.assertEqual(
             data['performance_indicator']['code'],
-            '6.a',
+            '5.a',
         )
 
     @override_settings(DEBUG=False)

@@ -32,11 +32,11 @@ instructor, performance indicator mappings, and instructor comments.
 This information is maintained separately because it does not
 represent a Canvas API response.
 
-## Campus and provenance
+## Campuses and where the data came from
 
 The campus catalog contains University Park, Beaver, Brandywine, Hazleton, Erie / Behrend, and World Campus. These are real names; their course assignments are AI-generated fictional examples, not verified course availability or an exhaustive campus list. Sample faculty names do not imply real accounts or endorsements.
 
-The base portal dataset has 2 semesters, 6 campuses, 10 course offerings, 11 sections, 30 students, 30 assessments, 31 assignment versions, 204 submissions, 20 mock report records, and 20 peer reviews.
+The base portal dataset has 3 semesters, 6 campuses, 11 course offerings, 12 sections, 50 students, 31 assessments, 32 assignment versions, 234 submissions, 20 mock report records, and 20 peer reviews.
 
 Historical PDF catalog entries are user-supplied examples, not AI-generated reports. Their campus is unspecified until verified. Actual supplied PDFs belong in pdf_samples/ locally and are excluded from Git. No PDF originals are included in this PR.
 
@@ -52,11 +52,11 @@ No live generative AI API runs when these fixtures are read. Keep these datasets
 
 canvas_assignment_with_rubric.json is a fictional Canvas response for one assignment. We use it to test how our backend reads assignment instructions, rubric criteria, and rating options without connecting to Canvas.
 
-- id and course_id identify the assignment and its course. Both values are fictional and stores as strings.
+- id and course_id identify the assignment and its course. Both values are fictional and stored as strings.
 - name and description contain the assignment title and instructions. Canvas can return the instructions as HTML.
-- points_possible is the assignment's maximum score. rubric_settings.points_possible is the rubric's maximum score. Both happen to be 20 in this example.
-- rubric contains one criterion. The 6.a prefix in its description is the example performance indicator (PI) code.
-- rating lists the possible levels and points for thatc criterion. These are scoring options. The file contains no student grades or submissions.
+- points_possible is the assignment's maximum score. rubric_settings.points_possible is the rubric's maximum score. Both are 8 in this example.
+- rubric contains one criterion. The 5.a prefix in its description is the example performance indicator (PI) code.
+- rating lists the possible levels and points for that criterion. These are scoring options. The file contains no student grades or submissions.
 
 # Sources:
 
@@ -64,3 +64,7 @@ canvas_assignment_with_rubric.json is a fictional Canvas response for one assign
   https://developerdocs.instructure.com/services/canvas/resources/assignments#assignment
 
 Our test file combines those documented fields with fictional values.
+
+## Updated fictional examples
+
+The JSON files now use updated sample faculty names, courses, campus labels, rubric ratings and student-work text for UI testing. Names and campus labels do not make the records real university data. The zero-point No Marks rating counts in Beginning in demo PI calculations. Historical PDF originals remain separate, local-only files. No sign-in or live university connection is added.

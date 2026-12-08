@@ -36,6 +36,11 @@ def calculate_pi_statistics(criterion, submissions):
 
     for rating in criterion['ratings']:
         label = rating['description']
+        # Count the demo's graded zero in Beginning without changing its score limit.
+        if label == 'No Marks' and rating['points'] == 0:
+            rating_levels[rating['id']] = PERFORMANCE_LEVELS['Beginning']
+            continue
+
         level = PERFORMANCE_LEVELS[label]
 
         rating_levels[rating['id']] = level
