@@ -8,6 +8,9 @@
  * Each page supplies the content shown inside this layout.
  *
  * !!! TODO: replace preview wording as live features become available. [SD]
+ *
+ * Each dashboard can supply header buttons and hide optional help or
+ * preview text. Shared spacing and colors are in DashboardStyles.css.
  */
 
 import type { CSSProperties, ReactNode } from "react"
@@ -19,8 +22,12 @@ import "../styles/DashboardStyles.css"
 // List what each dashboard must provide to this layout.
 type DashboardLayoutProps = {
     role: string
+    className?: string
     title: string
     navigation?: ReactNode
+    headerActions?: ReactNode
+    showPreviewStatus?: boolean
+    showWorkspaceHelp?: boolean
     onSignOut: () => void
     children: ReactNode
 }
@@ -28,11 +35,6 @@ type DashboardLayoutProps = {
 // Set the help text for each role.
 // !!! These instructions do not control access permissions. [SD]
 const workspaceGuidance: Record<string, { icon: string; purpose: string; steps: string[] }> = {
-    Faculty: {
-        icon: "clipboard-list",
-        purpose: "Review assigned assessments, prepare reports, and complete peer reviews.",
-        steps: ["Choose an assigned assessment", "Review the report information", "Prepare the report", "Review feedback and archived reports"],
-    },
     Coordinator: {
         icon: "clipboard-list",
         purpose: "Coordinate assessment assignments, monitor progress, and review program coverage.",
@@ -50,17 +52,18 @@ const workspaceGuidance: Record<string, { icon: string; purpose: string; steps: 
     },
 }
 
-export function DashboardLayout({ role, title, navigation, children, onSignOut }: DashboardLayoutProps) {
+export function DashboardLayout({ role, title, navigation, children, onSignOut, className = "", headerActions, showPreviewStatus = true, showWorkspaceHelp = true }: DashboardLayoutProps) {
 
     // Select help text for the current workspace.
     const guidance = workspaceGuidance[role]
     return (
-        <div className="faculty-portal faculty-responsive" style={{ "--portal-pattern": `url("${branding.graphicPattern.imageUrl}")` } as CSSProperties}>
+        <div className={`faculty-portal faculty-responsive ${className}`} style={{ "--portal-pattern": `url("${branding.graphicPattern.imageUrl}")` } as CSSProperties}>
             <a className="faculty-skip-link" href="#role-content">Skip to content</a>
             <header className="faculty-header">
                 <div className="faculty-brand"><PortalIcon name="graduation-cap" className="faculty-brand-icon" />{branding.portalName}</div>
                 <div className="faculty-header-actions">
                     <span>{role} workspace</span>
+                    {headerActions}
                     <button type="button" onClick={onSignOut}><PortalIcon name="log-out" />Sign out</button>
                 </div>
             </header>
@@ -68,21 +71,21 @@ export function DashboardLayout({ role, title, navigation, children, onSignOut }
             <main id="role-content" tabIndex={-1} className="faculty-content faculty-content-full">
                 <div className="faculty-toolbar">
                     {navigation && <nav aria-label={`${role} navigation`} className="[&_button]:inline-flex [&_button]:items-center [&_button]:gap-2">{navigation}</nav>}
-                    <span className="faculty-demo-label">Generative AI mock data · Live connections pending</span>
+                    {showPreviewStatus && <span className="faculty-demo-label">Generative AI mock data · Live connections pending</span>}
                 </div>
-                <div className="grid min-w-0 items-start gap-3 pb-4">
-                    <section className="faculty-card min-w-0">
+                <div className="role-page-stack grid min-w-0 items-start gap-3 pb-4">
+                    <section className="role-page-card faculty-card min-w-0">
                         <h2><PortalIcon name={guidance?.icon ?? "layout-dashboard"} />{title}</h2>
 
                         {/* Display the selected dashboard page inside the shared layout. */}
-                        <div className="p-4">{children}</div>
+                        <div className="role-page-body p-4">{children}</div>
                     </section>
-                    <details className="rounded-lg border border-[var(--faculty-border)] bg-[var(--faculty-surface)] px-4 py-2 text-sm">
+                    {showWorkspaceHelp && <details className="role-workspace-help rounded-lg border border-[var(--faculty-border)] bg-[var(--faculty-surface)] px-4 py-2 text-sm">
                         <summary className="cursor-pointer font-semibold">Workspace help and preview status</summary>
                         <p className="mt-2">{guidance?.purpose}</p>
                         <ol className="mt-2 grid list-inside list-decimal gap-2 sm:grid-cols-2">{guidance?.steps.map((step) => <li key={step}>{step}</li>)}</ol>
                         <p className="mt-2 text-slate-600">Generative AI mock data for UI testing. Unavailable records and unfinished actions are labeled. University connections and permissions remain pending.</p>
-                    </details>
+                    </details>}
                 </div>
             </main>
             <footer className="faculty-footer">{branding.universityName} · {branding.portalName}</footer>
