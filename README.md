@@ -17,11 +17,13 @@ documents to ABET.
 
 ## Current Status
 
-The project is in the requirements and design stage. The report and diagrams
-are still being finalized.
+The project is currently in development. The React frontend and Django backend have been established, and several features are available for testing using fictional assessment data.
 
-The documented features and performance targets describe the proposed system.
-They haver not yet been demonstrated through implementation and testing.
+The Faculty and Coordinator dashboards support assessment navigation, report preparation, and other demonstration workflows. The backend also supports PDF generation for Performance Indicator Reports, Rubric Reports, and combined Final Instrument Reports.
+
+The demo Final Instrument Report generator combines PI results, rubric information, assignment descriptions, and selected student-work examples with instructor feedback into one downloadable PDF.
+
+These features are still under development. The reporting demonstration uses fictional data and generated student-work previews rather than original Canvas submissions. Live Canvas integration and other planned functionality remain incomplete.
 
 ## Main Users
 
@@ -51,6 +53,8 @@ They haver not yet been demonstrated through implementation and testing.
 | PostgreSQL                                | Database                          |
 | Postman                                   | API testing                       |
 | Git and GitHub                            | Version control and collaboration |
+| ReportLab                                 | PDF report generation             |
+| pypdf                                     | PDF assembly and merging          |
 
 ## Requirements and Documentation
 
@@ -72,6 +76,25 @@ Development tasks and test should reference the applicable requirements or use-c
 ## Development Setup
 
 The repository contains a React frontend and a Django backend.
+
+### Testing
+
+Backend tests can be run from the repository root:
+
+```bash
+python server/manage.py test academics integrations reports --settings=config.test_settings
+```
+
+Frontend checks can be run from `client/`:
+
+```bash
+npm run lint
+npm run build
+```
+
+The demo Final Instrument Report can be tested through the Faculty dashboard by selecting an assessment, confirming the student group, choosing student evidence, and generating the combined PDF.
+
+This workflow currently uses fictional assessment data and is intended for development and demonstration purposes.
 
 ### Frontend
 
