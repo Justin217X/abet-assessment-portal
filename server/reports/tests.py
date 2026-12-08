@@ -4,11 +4,16 @@ Purpose: Tests assessment report calculations, PDF generation, and API endpoints
 """
 
 from copy import deepcopy
+from io import BytesIO
+
+from pypdf import PdfReader
 
 from django.test import SimpleTestCase, override_settings
 
 from .demo_data import load_demo_pi_report, load_demo_rubric_report, load_fixture
+from .assignment_pdf import generate_assignment_pdf
 from .pi_calculations import calculate_pi_statistics
+from .final_pdf import generate_combined_report
 from .pi_pdf import generate_pi_pdf
 from .rubric_pdf import generate_rubric_pdf
 
@@ -291,3 +296,57 @@ class ReportAPITests(SimpleTestCase):
             with self.subTest(endpoint=endpoint):
                 response = self.client.post(endpoint)
                 self.assertEqual(response.status_code, 405)
+
+
+class CombinedReportTests(SimpleTestCase):
+    """Verify the initial PI + Rubric assembly without pretending it is final."""
+
+    def test_combined_report_contains_both_sections_in_order(self):
+        pi = load_demo_pi_report()
+        rubric = load_demo_rubric_report()
+        output = generate_combined_report(pi, rubric)
+        pages = PdfReader(BytesIO(output)).pages
+        pi_count = len(PdfReader(BytesIO(generate_pi_pdf(pi))).pages)
+        rubric_count = len(PdfReader(BytesIO(generate_rubric_pdf(rubric))).pages)
+        self.assertEqual(len(pages), pi_count + rubric_count)
+        self.assertIn(pi['assignment_title'], pages[0].extract_text())
+        self.assertIn('Instrument Grading Rubric', pages[pi_count].extract_text())
+
+
+    def test_combined_report_includes_assignment_description_after_rubric(self):
+        pi = load_demo_pi_report()
+        rubric = load_demo_rubric_report()
+        assignment = load_fixture('canvas_assignment_with_rubric.json')
+        output = generate_combined_report(pi, rubric, assignment)
+        pages = PdfReader(BytesIO(output)).pages
+        pi_count = len(PdfReader(BytesIO(generate_pi_pdf(pi))).pages)
+        rubric_count = len(PdfReader(BytesIO(generate_rubric_pdf(rubric))).pages)
+        assignment_count = len(PdfReader(BytesIO(generate_assignment_pdf(assignment['name'], assignment['description']))).pages)
+        self.assertEqual(len(pages), pi_count + rubric_count + assignment_count)
+        self.assertIn('Instrument Grading Rubric', pages[pi_count].extract_text())
+        description_text = pages[pi_count + rubric_count].extract_text()
+        self.assertIn('Assignment Description', description_text)
+        self.assertIn('campus-event planning application', description_text)
+
+    def test_combined_report_rejects_mismatched_assignment(self):
+        assignment = load_fixture('canvas_assignment_with_rubric.json')
+        assignment['name'] = 'Different assignment'
+        with self.assertRaises(ValueError):
+            generate_combined_report(load_demo_pi_report(), load_demo_rubric_report(), assignment)
+
+
+@override_settings(DEBUG=True)
+class CombinedReportAPITests(SimpleTestCase):
+    def test_demo_combined_report_download(self):
+        response = self.client.get('/api/demo/combined-report/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Type'], 'application/pdf')
+        self.assertTrue(response.content.startswith(b'%PDF-'))
+        pages = PdfReader(BytesIO(response.content)).pages
+        self.assertIn('Assignment Description', pages[-1].extract_text())
+        self.assertEqual(response['Cache-Control'], 'private, no-store')
+
+    @override_settings(DEBUG=False)
+    def test_demo_combined_report_disabled_outside_development(self):
+        response = self.client.get('/api/demo/combined-report/')
+        self.assertEqual(response.status_code, 404)

@@ -219,6 +219,7 @@ function AssessmentReview({
         }
     })
     const [saveMessage, setSaveMessage] = useState("")
+    const [generating, setGenerating] = useState(false)
     const [editing, setEditing] = useState(false)
     const [rosterSearch, setRosterSearch] = useState("")
     const [rosterSummaryFilter, setRosterSummaryFilter] = useState("all")
@@ -255,6 +256,39 @@ function AssessmentReview({
         stats?.total_students &&
         evidenceReady,
     )
+
+    // Only fictional data is supported. The backend checks selected IDs against
+    // the selected assessment; it does not trust the browser's readiness state.
+    function downloadDemoFinalReport() {
+        if (!ready || generating || editing) return
+        const params = new URLSearchParams({
+            assessment_id: assessment.id,
+            explanation: draft.explanation,
+        })
+        selectedEvidence.forEach((item) => params.append("evidence_id", item.id))
+        setGenerating(true)
+        fetch(`/api/demo/final-instrument-demo/?${params}`)
+            .then(async (response) => {
+                if (!response.ok) {
+                    const error = await response.json().catch(() => ({})) as { error?: string }
+                    throw new Error(error.error ?? "Could not generate demo report.")
+                }
+                return response.blob()
+            })
+            .then((blob) => {
+                const url = URL.createObjectURL(blob)
+                const link = document.createElement("a")
+                link.href = url
+                link.download = `fictional_final_instrument_${assessment.id}.pdf`
+                document.body.append(link)
+                link.click()
+                link.remove()
+                setTimeout(() => URL.revokeObjectURL(url), 1000)
+                setSaveMessage("Fictional demonstration report generated; no original Canvas attachments were used.")
+            })
+            .catch((reason: unknown) => setSaveMessage(reason instanceof Error ? reason.message : "Could not generate demo report."))
+            .finally(() => setGenerating(false))
+    }
 
     // !!! TODO (backend): Save drafts/confirmation through an authenticated Django API.
     // Keep submitted versions unchanged and create a new report revision for later edits. [SD]
@@ -412,7 +446,7 @@ function AssessmentReview({
                 </div>
             </div>
 
-            <p className="faculty-report-guidance rounded-md bg-slate-50 px-3 py-2 text-sm">{editing ? "Edit the portal explanation and evidence below, then save and return to review." : "Review the report information below. Correct scores or rubric details in Canvas; review student membership on View roster."} <span className="font-medium">Combined PDF preview connection is pending.</span></p>
+            <p className="faculty-report-guidance rounded-md bg-slate-50 px-3 py-2 text-sm">{editing ? "Edit the portal explanation and evidence below, then save and return to review." : "Review the report information below. Correct scores or rubric details in Canvas; review student membership on View roster."} <span className="font-medium">Combined PDF preview is pending; demo PDF download uses fictional data.</span></p>
             <div role="region" aria-label="Final Instrument Report review" tabIndex={0} className="faculty-report-region overflow-x-auto pb-1">
                 <div className="faculty-report-grid grid min-w-0 grid-cols-2 items-stretch gap-3">
                     <section className={card} aria-labelledby="report-pi-heading">
@@ -487,11 +521,11 @@ function AssessmentReview({
                         <PendingAction label="Save draft to server" />
                         <PendingAction label="Submit for peer review" />
                         <PendingAction label="Archive finalized report" />
-                        <button type="button" disabled className="rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white opacity-60" title="PDF generation is not implemented in this preview">Generate Final Instrument Report PDF</button>
+                        <button type="button" disabled={!ready || editing || generating} onClick={downloadDemoFinalReport} className="rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60" title="Development-only PDF using fictional student-work previews">{generating ? "Generating demo PDF…" : "Generate Demo Final Instrument Report PDF"}</button>
                     </div>
                 </div>
                 <p role="status" className="mt-2 text-xs text-slate-600">{saveMessage || (ready ? "Inputs ready for review." : "Complete the missing inputs before generation.")}</p>
-                <p className="mt-1 text-xs text-slate-600">Draft saving is browser-only. PDF generation and archive saving remain pending.</p>
+                <p className="mt-1 text-xs text-slate-600">Draft saving is browser-only. Demo PDFs use generated fictional work, not original Canvas files. Final report generation and archive saving remain pending.</p>
             </section>
         </div>
     )

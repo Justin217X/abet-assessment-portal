@@ -20,7 +20,7 @@ from reportlab.lib.units import inch
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
 
-def generate_evidence_pdf(data, evidence):
+def generate_evidence_pdf(data, evidence, include_feedback=True):
 
     # Create a preview, without claiming the fictional text is a Canvas attachment.
     # Find the assessment, saved assignment version, student, course, and rubric criterion.
@@ -64,10 +64,13 @@ def generate_evidence_pdf(data, evidence):
         Spacer(1, 0.12 * inch),
         paragraph('Student work', 'Heading2'),
         paragraph(evidence['content'], 'EvidenceCode'),
-        Spacer(1, 0.12 * inch),
-        paragraph('Instructor feedback', 'Heading2'),
-        paragraph(evidence.get('instructor_feedback') or 'No feedback provided.'),
     ])
+    if include_feedback:
+        content.extend([
+            Spacer(1, 0.12 * inch),
+            paragraph('Instructor feedback', 'Heading2'),
+            paragraph(evidence.get('instructor_feedback') or 'No feedback provided.'),
+        ])
 
     # Draw a separator and page number on every page.
     def footer(canvas, document):
