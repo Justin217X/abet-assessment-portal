@@ -24,7 +24,7 @@ import { FacultyAssessmentList } from "../../../components/FacultyAssessmentList
 import { PendingAction } from "../../../components/PendingAction"
 import { EvidenceSelector } from "../../../components/EvidenceSelector"
 import { PortalIcon } from "../../../components/PortalIcon"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AssessmentProgress } from "../../../components/StatusProgress"
 import { recordDemoActivity } from "../../../api/demoActivity"
 import { loadPortalData } from "../../../api/portalData"
@@ -219,7 +219,12 @@ function AssessmentReview({
         }
     })
     const [saveMessage, setSaveMessage] = useState("")
-    const [generating, setGenerating] = useState(false)
+    const [generatingMode, setGeneratingMode] = useState<"preview" | "download" | null>(null)
+    const [pdfPreview, setPdfPreview] = useState<{
+        url: string
+        inputKey: string
+    } | null>(null)
+    const pdfDialogRef = useRef<HTMLDialogElement>(null)
     const [editing, setEditing] = useState(false)
     const [rosterSearch, setRosterSearch] = useState("")
     const [rosterSummaryFilter, setRosterSummaryFilter] = useState("all")
@@ -257,33 +262,56 @@ function AssessmentReview({
         evidenceReady,
     )
 
+    const reportInputKey = JSON.stringify([
+        assessment.id,
+        draft.explanation,
+        draft.confirmed,
+        [...draft.evidence].sort(),
+    ])
+
+    const visiblePdfPreview =
+        ready && !editing && pdfPreview?.inputKey === reportInputKey
+            ? pdfPreview.url
+            : null
+
+    useEffect(() => {
+        return () => {
+            if (pdfPreview) URL.revokeObjectURL(pdfPreview.url)
+        }
+    }, [pdfPreview])
+
+    useEffect(() => {
+        const dialog = pdfDialogRef.current
+        if (!dialog) return
+
+        if (visiblePdfPreview && !dialog.open) {
+            dialog.showModal()
+        } else if (!visiblePdfPreview && dialog.open) {
+            dialog.close()
+        }
+    }, [visiblePdfPreview])
+
     // Only fictional data is supported. The backend checks selected IDs against
     // the selected assessment; it does not trust the browser's readiness state.
-    
+
     function generateDemoFinalReport(mode: "preview" | "download") {
-        if (!ready || generating || editing) return
+        if (!ready || generatingMode || editing) return
 
-        // Open the preview tab during the click so browsers don't block it.
-        const previewTab = mode === "preview" ? window.open("about:blank", "_blank") : null
-
-        if (mode === "preview" && !previewTab) {
-            setSaveMessage("Could not open the preview. Please allow pop-ups for this site.")
-            return
-        }
-
-        if (previewTab) previewTab.opener = null
-
+        const inputKey = reportInputKey
         const params = new URLSearchParams({
             assessment_id: assessment.id,
             explanation: draft.explanation,
         })
         selectedEvidence.forEach((item) => params.append("evidence_id", item.id))
 
-        setGenerating(true)
+        setGeneratingMode(mode)
+
         fetch(`/api/demo/final-instrument-demo/?${params}`)
             .then(async (response) => {
                 if (!response.ok) {
-                    const error = await response.json().catch(() => ({})) as { error?: string }
+                    const error = await response.json().catch(() => ({})) as {
+                        error?: string
+                    }
                     throw new Error(error.error ?? "Could not generate demo report.")
                 }
                 return response.blob()
@@ -291,10 +319,9 @@ function AssessmentReview({
             .then((blob) => {
                 const url = URL.createObjectURL(blob)
 
-                if (mode === "preview" && previewTab) {
-                    previewTab.location.href = url
-                    setTimeout(() => URL.revokeObjectURL(url), 60000)
-                    setSaveMessage("Opened fictional report preview in a new tab.")
+                if (mode === "preview") {
+                    setPdfPreview({ url, inputKey })
+                    setSaveMessage("Fictional demonstration report preview generated.")
                 } else {
                     const link = document.createElement("a")
                     link.href = url
@@ -303,14 +330,20 @@ function AssessmentReview({
                     link.click()
                     link.remove()
                     setTimeout(() => URL.revokeObjectURL(url), 1000)
-                    setSaveMessage("Fictional demonstration report generated; no original Canvas attachments were used.")
+
+                    setSaveMessage(
+                        "Fictional demonstration report generated; no original Canvas attachments were used."
+                    )
                 }
             })
             .catch((reason: unknown) => {
-                previewTab?.close()
-                setSaveMessage(reason instanceof Error ? reason.message : "Could not generate demo report.")
+                setSaveMessage(
+                    reason instanceof Error
+                        ? reason.message
+                        : "Could not generate demo report."
+                )
             })
-            .finally(() => setGenerating(false))
+            .finally(() => setGeneratingMode(null))
     }
 
 
@@ -529,9 +562,8 @@ function AssessmentReview({
                 </div>
             </div>
 
-            {/* TODO: Add an inline preview for saved report versions.
-                The current demo opens the generated PDF in a new tab.
-                Finalized reports must preserve earlier submitted versions. */}
+            {/* The demo Final Instrument Report can be previewed in a modal.
+                Saving finalized reports and preserving submitted versions remain pending. */}
             <section aria-label="Report readiness and actions" className="faculty-report-actions rounded-lg border border-slate-300 bg-slate-50 p-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0 flex-1 space-y-1">
@@ -540,30 +572,118 @@ function AssessmentReview({
                         <progress max={checks.length} value={readyChecks} className="h-2 w-full max-w-md accent-blue-800" aria-label="Report input checks ready" />
                     </div>
                     <div className="flex flex-wrap gap-2">
-                        {editing ? <button type="button" onClick={() => { if (saveDraft()) setEditing(false) }} className="rounded-md border border-slate-400 bg-white px-4 py-2 text-sm font-semibold">Save Draft &amp; Return to Review</button> : <button type="button" onClick={() => { setEditing(true); setSaveMessage("") }} className="rounded-md border border-slate-400 bg-white px-4 py-2 text-sm font-semibold">Edit report details</button>}
+                        {editing ? (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    if (saveDraft()) setEditing(false)
+                                }}
+                                className="rounded-md border border-slate-400 bg-white px-4 py-2 text-sm font-semibold"
+                            >
+                                Save Draft &amp; Return to Review
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setPdfPreview(null)
+                                    setEditing(true)
+                                    setSaveMessage("")
+                                }}
+                                className="rounded-md border border-slate-400 bg-white px-4 py-2 text-sm font-semibold"
+                            >
+                                Edit report details
+                            </button>
+                        )}
                         <button
                             type="button"
-                            disabled={!ready || editing || generating}
+                            disabled={!ready || editing || generatingMode !== null}
                             onClick={() => generateDemoFinalReport("preview")}
                             className="rounded-md border border-slate-400 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-60"
                         >
-                            Preview combined PDF
+                            {generatingMode === "preview" ? "Generating preview…" : "Preview combined PDF"}
                         </button>
                         <PendingAction label="Save draft to server" />
                         <PendingAction label="Submit for peer review" />
                         <PendingAction label="Archive finalized report" />
                         <button 
                             type="button"
-                            disabled={!ready || editing || generating}
+                            disabled={!ready || editing || generatingMode !== null}
                             onClick={() => generateDemoFinalReport("download")}
                             className="rounded-md bg-blue-800 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
-                            title="Development-only PDF using fictional student-work previews">{generating ? "Generating demo PDF…" : "Generate Demo Final Instrument Report PDF"}
+                            title="Development-only PDF using fictional student-work previews">{generatingMode === "download" ? "Generating demo PDF…" : "Generate Demo Final Instrument Report PDF"}
                         </button>
                     </div>
                 </div>
                 <p role="status" className="mt-2 text-xs text-slate-600">{saveMessage || (ready ? "Inputs ready for review." : "Complete the missing inputs before generation.")}</p>
                 <p className="mt-1 text-xs text-slate-600">Draft saving is browser-only. Demo PDFs use generated fictional work, not original Canvas files. Production report generation with original Canvas files and archive saving remain pending.</p>
             </section>
+
+            <dialog
+                ref={pdfDialogRef}
+                aria-labelledby="final-report-preview-title"
+                onClose={() => setPdfPreview(null)}
+                className="m-auto h-[90dvh] w-[min(70rem,96vw)] max-h-[90dvh] max-w-none overflow-hidden rounded-xl border border-slate-300 bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-950/40"
+            >
+                <div className="flex h-full min-h-0 flex-col">
+                    <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 p-4">
+                        <h3
+                            id="final-report-preview-title"
+                            className="font-semibold"
+                        >
+                            Final Instrument Report Preview
+                        </h3>
+                        <button
+                            type="button"
+                            onClick={() => pdfDialogRef.current?.close()}
+                            className="rounded border border-slate-300 bg-white px-3 py-1 text-sm"
+                        >
+                            Close
+                        </button>
+                    </div>
+
+                    <div className="flex min-h-0 flex-1 flex-col gap-3 p-4">
+                        <p className="rounded bg-blue-50 p-2 text-xs">
+                            Fictional assessment data and generated student work.
+                            Original Canvas attachments are not included.
+                        </p>
+
+                        {visiblePdfPreview && (
+                            <>
+                                <div className="flex flex-wrap items-center gap-3 text-sm">
+                                    <a
+                                        href={visiblePdfPreview}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="text-blue-800 underline"
+                                    >
+                                        Open PDF in new tab
+                                    </a>
+
+                                    <a
+                                        href={visiblePdfPreview}
+                                        download={`fictional_final_instrument_${assessment.id}.pdf`}
+                                        className="text-blue-800 underline"
+                                    >
+                                        Download PDF
+                                    </a>
+
+                                    <span className="text-xs text-slate-600">
+                                        If the preview is blank, open or download the PDF.
+                                    </span>
+                                </div>
+
+                                <iframe
+                                    src={visiblePdfPreview}
+                                    title="Final Instrument Report PDF"
+                                    className="min-h-0 w-full flex-1 rounded border border-slate-300 bg-slate-100"
+                                />
+                            </>
+                        )}
+                    </div>
+                </div>
+            </dialog>
+
         </div>
     )
 }
