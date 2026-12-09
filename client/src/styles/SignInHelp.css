@@ -1,0 +1,15 @@
+/**
+ * File: SignInHelp.css
+ * Purpose: Styles compact help below the sign-in options.
+ */
+@reference "../index.css";
+.sign-in-help { @apply mx-auto mt-4 w-full max-w-sm rounded-lg border border-blue-100 bg-blue-50/50 text-left; }
+.sign-in-help summary { @apply flex cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-3 text-sm font-semibold text-blue-950; }
+.sign-in-help summary::-webkit-details-marker { display: none; }
+.sign-in-help summary .portal-icon { @apply shrink-0 bg-blue-700; }
+.sign-in-help summary .portal-icon:last-child { @apply ml-auto; }
+.sign-in-help[open] summary .portal-icon:last-child { @apply rotate-180; }
+.sign-in-help summary:focus-visible { @apply outline-2 outline-offset-2 outline-blue-600; }
+.sign-in-help > div { @apply border-t border-blue-100 px-3 pb-3; }
+.sign-in-help h3 { @apply mt-3 text-xs font-semibold text-blue-950; }
+.sign-in-help p { @apply mt-1 text-xs leading-relaxed text-slate-600; }

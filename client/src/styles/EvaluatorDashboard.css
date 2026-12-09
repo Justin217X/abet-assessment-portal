@@ -1,0 +1,155 @@
+/**
+ * File: EvaluatorDashboard.css
+ * Purpose: Styles the read-only Evaluator pages with the shared portal theme.
+ * Long record lists scroll inside cards on desktop; small screens stack the cards.
+ * Shared branding stays in DashboardStyles.css and branding.ts.
+ */
+@reference "../index.css";
+
+/* Navigation shares the window width and uses short labels on small screens. */
+.evaluator-portal .faculty-toolbar nav { @apply grid w-full min-w-0 grid-cols-3 gap-2 overflow-visible; }
+.evaluator-portal .faculty-toolbar nav > button { @apply min-w-0 justify-center whitespace-normal rounded-lg px-4 py-3 text-center text-sm; }
+.evaluator-nav-short { @apply hidden; }
+.evaluator-portal .role-page-stack { @apply items-stretch; }
+.evaluator-portal .role-page-card { @apply w-full; }
+.evaluator-workspace-note { @apply mb-3 flex items-center gap-2 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-xs text-slate-600; }
+.evaluator-workspace-note .portal-icon { @apply shrink-0 bg-blue-600; }
+.evaluator-records { @apply flex min-h-0 min-w-0 flex-col gap-3; }
+.evaluator-notice { @apply rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600; }
+.evaluator-notice.is-error { @apply border-red-200 bg-red-50 text-red-800; }
+
+/* Counts describe available records, not review completion or accreditation results. */
+.evaluator-metrics { @apply grid grid-cols-4 gap-3; }
+.evaluator-metric { @apply flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm; }
+.evaluator-metric[aria-pressed="true"] { @apply border-blue-600 ring-1 ring-blue-600; }
+.evaluator-metric > span:last-child { @apply min-w-0; }
+.evaluator-metric strong { @apply block text-2xl font-bold text-blue-950; }
+.evaluator-metric > span > span { @apply block text-xs text-slate-600; }
+.evaluator-metric-icon { @apply grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100; }
+.evaluator-metric-icon .portal-icon { @apply bg-blue-700; }
+.evaluator-metric.tone-1 .evaluator-metric-icon { @apply bg-amber-100; }
+.evaluator-metric.tone-1 .portal-icon { @apply bg-amber-700; }
+.evaluator-metric.tone-2 .evaluator-metric-icon { @apply bg-violet-100; }
+.evaluator-metric.tone-2 .portal-icon { @apply bg-violet-700; }
+.evaluator-metric.tone-3 .evaluator-metric-icon { @apply bg-teal-100; }
+.evaluator-metric.tone-3 .portal-icon { @apply bg-teal-700; }
+.evaluator-filters { @apply flex flex-wrap items-end gap-3; }
+.evaluator-filters > div { @apply border-0 bg-transparent p-0; }
+.evaluator-filters label, .evaluator-category-search { @apply grid min-w-0 gap-1 text-xs font-medium text-slate-700; }
+.evaluator-filters select, .evaluator-filters input, .evaluator-category-search input { @apply min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs; }
+.evaluator-filters > div button { @apply py-2 text-xs; }
+.evaluator-search { @apply flex-1; min-width: 10rem; }
+.evaluator-category-search { @apply max-w-lg; }
+.evaluator-filter-note { @apply flex items-center justify-between gap-2 rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-900; }
+.evaluator-filter-note button { @apply font-semibold underline; }
+.evaluator-columns { @apply grid min-h-0 min-w-0 items-stretch gap-3; grid-template-columns: minmax(0,1.65fr) minmax(16rem,1fr); }
+.evaluator-panel { @apply flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm; }
+.evaluator-panel > header { @apply flex shrink-0 items-center justify-between gap-2 px-3 py-3 text-white; background: #1e3a5f; }
+.evaluator-panel > header h3 { @apply flex min-w-0 items-center gap-2 text-sm font-semibold; }
+.evaluator-panel > header > span { @apply shrink-0 text-xs; }
+.evaluator-panel > header .portal-icon { @apply shrink-0 bg-sky-300; }
+.evaluator-details > header .portal-icon { @apply bg-amber-300; }
+.evaluator-scroll { @apply min-h-0 overflow-y-auto overscroll-contain p-3; max-height: 46dvh; scrollbar-gutter: stable; }
+.evaluator-list ul { @apply m-0 list-none space-y-2 p-0; }
+.evaluator-list li { @apply rounded-lg border border-slate-200 p-3; }
+.evaluator-list li.is-selected { @apply border-blue-500 bg-blue-50; }
+.evaluator-row-title { @apply flex flex-wrap items-start justify-between gap-2; }
+.evaluator-panel h4 { @apply text-sm font-semibold text-blue-950; }
+.evaluator-panel p { @apply mt-1 text-xs leading-relaxed text-slate-600; }
+.evaluator-tag { @apply rounded-md bg-violet-50 px-2 py-1 text-[10px] font-medium text-violet-800; }
+.evaluator-tag.is-historical { @apply bg-teal-50 text-teal-800; }
+.evaluator-filename { @apply break-all; }
+.evaluator-actions { @apply mt-3 flex flex-wrap items-center gap-2; }
+.evaluator-actions > button, .evaluator-actions > a { @apply rounded-md border border-blue-200 bg-white px-3 py-2 text-xs font-semibold text-blue-800; }
+.evaluator-actions > button:not(:disabled):hover, .evaluator-actions > a:hover { @apply border-blue-500 bg-blue-50; }
+.evaluator-actions > a:first-of-type { @apply border-blue-800 bg-blue-800 text-white hover:bg-blue-900; }
+.evaluator-actions > button:disabled { @apply cursor-not-allowed border-slate-200 bg-slate-50 text-slate-500; }
+.evaluator-unavailable { @apply text-[10px] text-slate-500; }
+.evaluator-details dl { @apply mt-3 divide-y divide-slate-200; }
+.evaluator-details dl > div { @apply grid gap-1 py-2 text-xs; }
+.evaluator-details dt { @apply font-medium text-slate-500; }
+.evaluator-details dd { @apply break-words text-slate-800; }
+.evaluator-empty { @apply p-3 text-sm text-slate-600; }
+.evaluator-categories > button { @apply mb-2 flex w-full items-start gap-3 rounded-lg border border-slate-200 p-4 text-left; }
+.evaluator-categories > button[aria-pressed="true"] { @apply border-blue-500 bg-blue-50; }
+.evaluator-categories .portal-icon { @apply mt-1 shrink-0 bg-teal-600; }
+.evaluator-categories strong, .evaluator-categories span span, .evaluator-categories small { @apply block; }
+.evaluator-categories strong { @apply text-sm text-blue-950; }
+.evaluator-categories span span { @apply mt-1 text-xs text-slate-600; }
+.evaluator-categories small { @apply mt-2 text-xs text-amber-800; }
+.evaluator-portal button:focus-visible, .evaluator-portal a:focus-visible, .evaluator-portal input:focus-visible, .evaluator-portal select:focus-visible { @apply outline-2 outline-offset-2 outline-blue-600; }
+
+/* Use available desktop height for lists without stretching the overall page. */
+@media (min-width: 901px) {
+ .evaluator-portal { @apply h-dvh min-h-0 overflow-hidden; }
+ .evaluator-portal > header, .evaluator-portal > .campus-banner, .evaluator-portal > footer, .evaluator-portal .faculty-toolbar, .evaluator-portal .role-page-card > h2 { @apply shrink-0; }
+ .evaluator-portal .faculty-content, .evaluator-portal .role-page-stack, .evaluator-portal .role-page-card, .evaluator-portal .role-page-body { @apply flex min-h-0 flex-1 flex-col; }
+ .evaluator-portal .role-page-stack { @apply pb-0; }
+ .evaluator-portal .role-page-body { @apply p-3; }
+ .evaluator-workspace-note { @apply shrink-0; }
+ .evaluator-records, .evaluator-columns { @apply flex-1; }
+ .evaluator-records > :not(.evaluator-columns) { @apply shrink-0; }
+ .evaluator-scroll { @apply flex-1; max-height: none; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+ .evaluator-portal .faculty-header { @apply py-2; }
+ .evaluator-portal .campus-banner { @apply !min-h-[80px]; }
+ .evaluator-portal .campus-banner-content { @apply !py-1.5; }
+ .evaluator-portal .faculty-footer { @apply py-2; }
+ .evaluator-portal .faculty-toolbar { @apply py-1; }
+ .evaluator-records { @apply gap-2; }
+ .evaluator-metric { @apply py-2; }
+ .evaluator-metric strong { @apply text-xl; }
+ .evaluator-metric-icon { @apply size-8; }
+ .evaluator-workspace-note { @apply mb-2 py-1.5; }
+}
+@media (max-width: 900px) {
+ .evaluator-columns { @apply grid-cols-1; }
+ .evaluator-scroll { max-height: 55dvh; }
+ .evaluator-metrics { @apply grid-cols-2; }
+}
+@media (max-width: 600px) {
+ .evaluator-nav-full { @apply hidden; }
+ .evaluator-nav-short { @apply inline; }
+ .evaluator-portal .faculty-toolbar nav > button { @apply gap-1 px-2 text-xs; }
+ .evaluator-portal .faculty-header-actions > span { @apply hidden; }
+ .evaluator-metric { @apply gap-2 p-2; }
+ .evaluator-filters > div { @apply w-full; }
+ .evaluator-filters > div > label { @apply min-w-0 flex-1; }
+ .evaluator-filters select { @apply w-full; }
+}
+
+/* Essential details stay visible; longer source context opens in labeled sections. */
+.evaluator-detail-badges { @apply mt-2 flex flex-wrap gap-1; }
+.evaluator-details .evaluator-glance { @apply grid grid-cols-2 gap-x-3 border-0; }
+.evaluator-details .evaluator-glance > div { @apply border-0 py-1.5; }
+.evaluator-detail-section { @apply mt-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs; }
+.evaluator-detail-section summary { @apply cursor-pointer font-semibold text-blue-950; }
+.evaluator-detail-section dd { @apply break-words; }
+@media (min-width: 901px) {
+ .evaluator-portal .role-page-card > h2 { @apply hidden; }
+ .evaluator-portal .faculty-header { @apply !py-2; }
+ .evaluator-portal .campus-banner { height: 80px; min-height: 80px !important; }
+ .evaluator-portal .campus-banner-content { @apply !py-1; }
+ .evaluator-portal .campus-banner h1 { @apply !my-1 !text-[22px]; }
+ .evaluator-portal .faculty-toolbar nav > button { @apply py-2; }
+ .evaluator-portal .faculty-footer { @apply !py-2; }
+ .evaluator-portal .faculty-toolbar { @apply !py-1; }
+ .evaluator-workspace-note { @apply py-1; }
+ .evaluator-records > .evaluator-notice { @apply py-1; }
+ .evaluator-panel > header { @apply py-2; }
+}
+
+@media (min-width: 901px) {
+ .evaluator-columns { grid-template-columns: minmax(0,1.25fr) minmax(21rem,1fr); }
+ .evaluator-details > .evaluator-scroll { @apply p-2; }
+ .evaluator-details .evaluator-glance { @apply mt-2 grid-cols-3 gap-x-2; }
+ .evaluator-details .evaluator-glance > div { @apply py-1 text-[11px]; }
+ .evaluator-details .evaluator-glance dt, .evaluator-details .evaluator-glance dd { @apply leading-tight; }
+ .evaluator-filter-note { @apply py-1 text-[11px]; }
+ .evaluator-workspace-note { @apply mb-1 text-[11px]; }
+ .evaluator-metric { @apply py-1.5; }
+ .evaluator-panel > header { @apply py-1.5; }
+}
+
+.evaluator-read-only { @apply rounded-full border border-blue-300 bg-blue-50 px-2 py-1 text-[11px] font-semibold text-blue-950; }

@@ -12,6 +12,7 @@
  */
 
 import { Button } from "../../Button"
+import { SignInHelp } from "../../components/SignInHelp"
 import { SignInCard } from "../../components/SignInCard"
 
 type PennStateSignInPageProps = {
@@ -25,6 +26,8 @@ export function PennStateSignInPage({ onBack }: PennStateSignInPageProps) {
             <p className="mt-4 text-sm text-slate-600">
                 In the finished portal, this option will take you to Penn State sign-in.
             </p>
+
+            <SignInHelp />
 
             <Button variant="secondary" className="mt-6" onClick={onBack}>
                 Back to sign-in

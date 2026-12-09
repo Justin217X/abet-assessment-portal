@@ -14,6 +14,7 @@
  */
 
 import type { CSSProperties, ReactNode } from "react"
+import { WorkspaceHelp } from "./WorkspaceHelp"
 import { CampusBanner } from "./CampusBanner"
 import { PortalIcon } from "./PortalIcon"
 import { branding } from "../config/branding"
@@ -64,6 +65,7 @@ export function DashboardLayout({ role, title, navigation, children, onSignOut, 
                 <div className="faculty-header-actions">
                     <span>{role} workspace</span>
                     {headerActions}
+                    {(role === "Coordinator" || role === "ABET Evaluator") && <WorkspaceHelp role={role} />}
                     <button type="button" onClick={onSignOut}><PortalIcon name="log-out" />Sign out</button>
                 </div>
             </header>
